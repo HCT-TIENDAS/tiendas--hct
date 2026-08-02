@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#1e293b"/>
+<title>📱 PHONESTOCK</title>
+<link rel="manifest" href="./manifest.json"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#111827;font-size:14px}
+input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+#app{min-height:100vh}
+.header{background:#1e293b;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.header-title{font-size:18px;font-weight:800;color:#fff}
+.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.content{max-width:1100px;margin:0 auto;padding:20px 14px}
+.btn{cursor:pointer;border:none;border-radius:9px;font-weight:600;padding:9px 18px;transition:opacity .15s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{opacity:.85}
+.btn-blue{background:#0f62fe;color:#fff}
+.btn-dark{background:#374151;color:#fff}
+.btn-green{background:#059669;color:#fff}
+.btn-teal{background:#0d9488;color:#fff}
+.btn-purple{background:#7c3aed;color:#fff}
+.btn-red{background:#dc2626;color:#fff}
+.btn-orange{background:#ea580c;color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid #d1d5db;color:#374151}
+.btn-ghost:hover{border-color:#0f62fe;color:#0f62fe}
+.btn-sm{padding:6px 12px;font-size:12px}
+.card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;padding:18px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;padding:14px 16px}
+.stat-icon{font-size:20px;margin-bottom:4px}
+.stat-label{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.stat-value{font-size:20px;font-weight:800}
+.stat-sub{font-size:10px;color:#9ca3af;margin-top:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{cursor:pointer;padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;border:none;background:transparent;color:#6b7280;transition:all .15s}
+.tab:hover{background:#fff;color:#111}
+.tab.active{color:#fff}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid #e2e6ed;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;text-align:left;border-bottom:1px solid #e2e6ed;white-space:nowrap;background:#f9fafb}
+td{padding:11px 12px;border-bottom:1px solid #f3f4f6;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+.imei-cell{font-family:monospace;font-size:11px;color:#6b7280;background:#f3f4f6;padding:2px 7px;border-radius:5px;display:inline-block}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-blue{background:#dbeafe;color:#1d4ed8}
+.badge-green{background:#d1fae5;color:#065f46}
+.badge-gray{background:#f3f4f6;color:#374151}
+.badge-orange{background:#ffedd5;color:#c2410c}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-label{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em}
+.inp{background:#fff;border:1.5px solid #d1d5db;border-radius:9px;padding:9px 12px;color:#111827;width:100%;transition:border .15s}
+.inp:focus{border-color:#0f62fe}
+.inp::placeholder{color:#9ca3af}
+.margin-box{padding:10px 14px;border-radius:9px;font-size:13px;font-weight:700;margin-bottom:14px}
+.prov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.prov-card{background:#fff;border:2px solid #e2e6ed;border-radius:18px;padding:22px 16px 16px;cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden}
+.prov-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0002}
+.prov-top-bar{position:absolute;top:0;left:0;right:0;height:5px}
+.prov-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:6px auto 12px;font-size:24px}
+.prov-name{font-weight:800;font-size:16px;margin-bottom:3px}
+.prov-date{font-size:11px;color:#9ca3af;margin-bottom:12px}
+.prov-badges{display:flex;justify-content:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.prov-actions{display:flex;gap:6px;justify-content:center}
+.overlay{position:fixed;inset:0;background:#0007;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:19px;font-weight:800;margin-bottom:6px}
+.modal-sub{font-size:13px;color:#6b7280;margin-bottom:20px}
+.pay-btns{display:flex;gap:10px;margin-top:4px}
+.pay-btn{flex:1;padding:11px 8px;border-radius:11px;border:2px solid #e2e6ed;background:#fff;color:#6b7280;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;font-family:inherit}
+.toast{position:fixed;bottom:24px;right:20px;padding:13px 20px;border-radius:11px;font-size:14px;font-weight:700;color:#fff;z-index:200;box-shadow:0 6px 20px #0003;animation:slideUp .2s ease}
+@keyframes slideUp{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.info-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:11px 16px;margin-bottom:22px;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#166534;line-height:1.5}
+/* Nota card */
+.nota-card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;margin-bottom:14px;overflow:hidden}
+.nota-header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer;user-select:none}
+.nota-header:hover{background:#f9fafb}
+.nota-body{border-top:1px solid #f3f4f6;padding:16px}
+.ingreso-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f3f4f6;flex-wrap:wrap}
+.ingreso-row:last-child{border-bottom:none}
+.progress-bar{height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:4px;transition:width .4s}
+/* Resumen mensual */
+.mes-card{background:#fff;border:1px solid #e2e6ed;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+/* Banner PWA */
+#installBanner{display:none;position:fixed;bottom:0;left:0;right:0;background:#1e293b;color:#fff;padding:14px 20px;z-index:300;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#installBanner.show{display:flex}
+@media print{.no-print{display:none!important}body{background:#fff}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.header-right .btn span.hide-xs{display:none}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="installBanner">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:24px">📱</span>
+    <div><div style="font-weight:700;font-size:14px">Instalar PHONESTOCK</div><div style="font-size:12px;color:#94a3b8">Agregar como app en tu tablet</div></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="installApp()" style="background:#0f62fe;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer;font-family:inherit">Instalar</button>
+    <button onclick="document.getElementById('installBanner').classList.remove('show')" style="background:transparent;color:#94a3b8;border:1px solid #374151;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:inherit">Ahora no</button>
+  </div>
+</div>
+
+<script>
+let deferredPrompt=null;
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBanner").classList.add("show");});
+window.addEventListener("appinstalled",()=>{document.getElementById("installBanner").classList.remove("show");toast("¡App instalada! 🎉");});
+function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById("installBanner").classList.remove("show");});}
+
+// ── UTILIDADES ──
+function today(){return new Date().toISOString().split("T")[0];}
+function nowStr(){return new Date().toLocaleString("es-MX");}
+function fmt(n){return "$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2});}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function mesLabel(ym){const[y,m]=ym.split("-");const meses=["","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];return `${meses[parseInt(m)]} ${y}`;}
+
+const COLORS=[
+  {main:"#0f62fe",light:"#dbeafe",dark:"#1d4ed8",header:"#1e3a5f"},
+  {main:"#059669",light:"#d1fae5",dark:"#065f46",header:"#064e3b"},
+  {main:"#7c3aed",light:"#ede9fe",dark:"#5b21b6",header:"#3b0764"},
+  {main:"#d97706",light:"#fef3c7",dark:"#92400e",header:"#451a03"},
+  {main:"#db2777",light:"#fce7f3",dark:"#9d174d",header:"#500724"},
+  {main:"#0891b2",light:"#cffafe",dark:"#155e75",header:"#083344"},
+];
+
+// ── STORAGE ──
+// ── FIREBASE ──
+const firebaseConfig = {
+  apiKey: "AIzaSyCNRVn69bwQnQBRQ_djoIgr3DvQOkBZSJU",
+  authDomain: "dash-tiendas-hct.firebaseapp.com",
+  projectId: "dash-tiendas-hct",
+  storageBucket: "dash-tiendas-hct.firebasestorage.app",
+  messagingSenderId: "38162326185",
+  appId: "1:38162326185:web:e91d14d674a26543557fb8"
+};
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+db.enablePersistence().catch(function(){});
+
+var CACHE_PS = {provs:[], devs:{}, nids:{}, notas:{}, nnids:{}};
+
+async function cargarPhonestock(){
+  document.getElementById("app").innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:16px;color:#1e293b"><div style="font-size:48px">⏳</div><div style="font-weight:700;font-size:16px">Cargando PHONESTOCK...</div></div>';
+  // Intentar varias veces — Firebase puede tardar un momento en conectar
+  var intentos=0;
+  async function intentarCargar(){
+    try {
+      var snap = await db.collection("phonestock").doc("datos").get();
+      if(snap.exists){
+        var d=snap.data();
+        CACHE_PS.provs = d.provs || [];
+        try{ CACHE_PS.devs  = typeof d.devs==="string"  ? JSON.parse(d.devs)  : (d.devs||{}); }catch(ex){CACHE_PS.devs={};}
+        try{ CACHE_PS.nids  = typeof d.nids==="string"  ? JSON.parse(d.nids)  : (d.nids||{}); }catch(ex){CACHE_PS.nids={};}
+        try{ CACHE_PS.notas = typeof d.notas==="string" ? JSON.parse(d.notas) : (d.notas||{}); }catch(ex){CACHE_PS.notas={};}
+        try{ CACHE_PS.nnids = typeof d.nnids==="string" ? JSON.parse(d.nnids) : (d.nnids||{}); }catch(ex){CACHE_PS.nnids={};}
+      }
+      render();
+    } catch(e) {
+      intentos++;
+      if(intentos < 3){
+        // Reintentar después de 1 segundo
+        setTimeout(intentarCargar, 1000);
+      } else {
+        // Usar caché local como último recurso
+        var local=localStorage.getItem("ps_cache");
+        if(local){try{CACHE_PS=JSON.parse(local);}catch(ex){}}
+        render();
+        setTimeout(function(){toast("Modo offline — datos locales","warn");},500);
+      }
+    }
+  }
+  intentarCargar();
+}
+
+async function guardarPS(){
+  localStorage.setItem("ps_cache", JSON.stringify(CACHE_PS));
+  try {
+    var docData = {
+      provs: CACHE_PS.provs || [],
+      devs:  JSON.stringify(CACHE_PS.devs  || {}),
+      nids:  JSON.stringify(CACHE_PS.nids  || {}),
+      notas: JSON.stringify(CACHE_PS.notas || {}),
+      nnids: JSON.stringify(CACHE_PS.nnids || {}),
+      updatedAt: new Date().toISOString()
+    };
+    await db.collection("phonestock").doc("datos").set(docData);
+    var ind=document.getElementById("syncIndPS");
+    if(ind){ind.textContent="☁️ Guardado";ind.style.color="#10b981";}
+    setTimeout(function(){var i=document.getElementById("syncIndPS");if(i)i.textContent="☁️ Sincronizado";},2000);
+  } catch(e) {
+    console.error("guardarPS ERROR:", e.code, e.message);
+    // Mostrar error real en pantalla para diagnóstico
+    var ind2=document.getElementById("syncIndPS");
+    if(ind2){ind2.textContent="⚠️ "+e.code;ind2.style.color="#dc2626";ind2.title=e.message;}
+  }
+}
+
+function loadProvs(){return CACHE_PS.provs||[];}
+function saveProvs(p){CACHE_PS.provs=p;guardarPS();}
+function loadDevs(pid){return CACHE_PS.devs[pid]||[];}
+function saveDevs(pid,d){CACHE_PS.devs[pid]=d;guardarPS();}
+function loadNid(pid){return CACHE_PS.nids[pid]||1;}
+function saveNid(pid,n){CACHE_PS.nids[pid]=n;guardarPS();}
+function loadNotas(pid){return CACHE_PS.notas[pid]||[];}
+function saveNotas(pid,n){CACHE_PS.notas[pid]=n;guardarPS();}
+function loadNnid(pid){return CACHE_PS.nnids[pid]||1;}
+function saveNnid(pid,n){CACHE_PS.nnids[pid]=n;guardarPS();}
+function lsGet(){return null;}
+function lsSet(){}
+
+// ── ESTADO ──
+let STATE={
+  screen:"provs", prov:null,
+  tab:"stock",   // stock | vendidos | agregar | notas
+  filter:"", editId:null,
+  saleId:null, saleDate:today(), payMethod:"efectivo", saleNote:"",
+  delDevId:null, delDevName:"",
+  form:emptyForm(),
+  // notas
+  notaExpandida:null,
+  modalNota:false, formNota:emptyNota(),
+  modalIngreso:null, formIngreso:emptyIngreso(),
+  modalDelNota:null,
+  // proveedores
+  showProvForm:false, newProvName:"", editProv:null, confirmDel:null,
+};
+
+function emptyForm(){return{brand:"",model:"",specs:"",imei:"",buyPrice:"",sellPrice:"",entryDate:today(),nota:"",saleDate:""};}
+function emptyNota(){return{numero:"",fecha:today(),equipos:"",monto:"",obs:""};}
+function emptyIngreso(){return{fecha:today(),monto:"",metodo:"efectivo",obs:""};}
+
+// ── FUNCIONES GLOBALES PARA BOTONES DE PROVEEDOR ──
+function renombrarProv(id, nombre){
+  STATE.editProv={id:id, name:nombre};
+  render();
+  setTimeout(function(){document.getElementById("renameInput")?.focus();},50);
+}
+function confirmarBorrarProv(id, nombre){
+  STATE.confirmDel={id:id, name:nombre};
+  render();
+}
+function guardarRenombre(){
+  var nombre=(document.getElementById("renameInput")?.value||"").trim();
+  if(!nombre){toast("Escribe un nombre","err");return;}
+  CACHE_PS.provs=(CACHE_PS.provs||[]).map(function(p){
+    return p.id===STATE.editProv.id ? Object.assign({},p,{name:nombre}) : p;
+  });
+  STATE.editProv=null;
+  guardarPS();
+  render();
+  toast("Renombrado ✓");
+}
+function confirmarBorrarDev(id, nombre){
+  STATE.delDevId=id;
+  STATE.delDevName=nombre;
+  render();
+}
+function ejecutarBorrarDev(){
+  var pid=STATE.prov.id;
+  CACHE_PS.devs[pid]=(CACHE_PS.devs[pid]||[]).filter(function(d){return d.id!==STATE.delDevId;});
+  STATE.delDevId=null;
+  STATE.delDevName="";
+  guardarPS();
+  render();
+  toast("Equipo eliminado ✓");
+}
+
+function ejecutarVenta(){
+  var sd=document.getElementById("saleDate")?.value||today();
+  var sn=document.getElementById("saleNote")?.value||"";
+  var pidS=STATE.prov.id;
+  CACHE_PS.devs[pidS]=(CACHE_PS.devs[pidS]||[]).map(function(d){
+    return d.id===STATE.saleId?Object.assign({},d,{sold:true,saleDate:sd,payMethod:STATE.payMethod,saleNote:sn}):d;
+  });
+  STATE.saleId=null;
+  guardarPS();
+  render();
+  toast("Equipo vendido ✓");
+}
+
+function ejecutarBorrarProv(){
+  var id=STATE.confirmDel.id;
+  CACHE_PS.provs=(CACHE_PS.provs||[]).filter(function(p){return p.id!==id;});
+  delete CACHE_PS.devs[String(id)]; delete CACHE_PS.devs[id];
+  delete CACHE_PS.nids[String(id)]; delete CACHE_PS.nids[id];
+  delete CACHE_PS.notas[String(id)]; delete CACHE_PS.notas[id];
+  delete CACHE_PS.nnids[String(id)]; delete CACHE_PS.nnids[id];
+  STATE.confirmDel=null;
+  guardarPS();
+  render();
+  toast("Proveedor eliminado");
+}
+
+// ══════════════ RENDER PRINCIPAL ══════════════
+function render(){
+  const app=document.getElementById("app");
+  app.innerHTML=STATE.screen==="provs"?renderProvs():renderInv();
+  bindEvents();
+}
+
+// ══════════════ PROVEEDORES ══════════════
+function renderProvs(){
+  const provs=loadProvs();
+  const cards=provs.map(p=>{
+    const C=COLORS[p.colorIdx||0];
+    const devs=loadDevs(p.id);
+    const notas=loadNotas(p.id);
+    const inStock=devs.filter(d=>!d.sold).length;
+    const sold=devs.filter(d=>d.sold).length;
+    return `<div class="prov-card" style="border-color:${C.main}44" data-action="open-prov" data-id="${p.id}">
+      <div class="prov-top-bar" style="background:${C.main}"></div>
+      <div class="prov-icon" style="background:${C.light}">📦</div>
+      <div class="prov-name">${esc(p.name)}</div>
+      <div class="prov-date">Creado ${esc(p.createdAt)}</div>
+      <div class="prov-badges">
+        <span class="badge" style="background:${C.light};color:${C.dark}">${inStock} en stock</span>
+        <span class="badge badge-gray">${sold} vendidos</span>
+        <span class="badge badge-orange">${notas.length} notas</span>
+      </div>
+      <div class="prov-actions" onclick="event.stopPropagation()">
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();renombrarProv(${p.id},'${esc(p.name)}')">✏️ Renombrar</button>
+        <button class="btn btn-ghost btn-sm" style="border-color:#fca5a5;color:#dc2626" onclick="event.stopPropagation();confirmarBorrarProv(${p.id},'${esc(p.name)}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const addCard=STATE.showProvForm?`
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;min-height:160px;justify-content:center">
+      <div style="font-weight:700">Nuevo Proveedor</div>
+      <input class="inp" id="newProvName" placeholder="Nombre del proveedor" value="${esc(STATE.newProvName)}"/>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-blue" style="flex:1" data-action="save-prov">Guardar</button>
+        <button class="btn btn-ghost" data-action="cancel-prov-form">Cancelar</button>
+      </div>
+    </div>`:`
+    <div class="prov-card" style="border-style:dashed;border-color:#d1d5db;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px" data-action="show-prov-form">
+      <div style="font-size:38px;opacity:.3">＋</div>
+      <div style="font-weight:600;color:#9ca3af;font-size:14px">Nuevo proveedor</div>
+    </div>`;
+
+  const renameModal=STATE.editProv?`<div class="overlay" onclick="if(event.target===this){STATE.editProv=null;render();}">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">Renombrar Proveedor</div>
+      <input class="inp" id="renameInput" value="${esc(STATE.editProv.name)}" style="margin-bottom:14px"/>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-blue" style="flex:1" onclick="guardarRenombre()">Guardar</button>
+        <button class="btn btn-ghost" onclick="STATE.editProv=null;render()">Cancelar</button>
+      </div>
+    </div></div>`:"";
+
+  const delModal=STATE.confirmDel?`<div class="overlay" onclick="if(event.target===this){STATE.confirmDel=null;render();}">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">⚠️ ¿Eliminar proveedor?</div>
+      <div class="modal-sub">Se eliminará <strong>"${esc(STATE.confirmDel.name)}"</strong> y todo su inventario y notas permanentemente.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-red" style="flex:1" onclick="ejecutarBorrarProv()">Sí, eliminar todo</button>
+        <button class="btn btn-ghost" onclick="STATE.confirmDel=null;render()">Cancelar</button>
+      </div>
+    </div></div>`:"";
+
+  return `
+  <div class="header no-print">
+    <div class="header-title">📱 PHONESTOCK</div>
+      <span id="syncIndPS" style="font-size:11px;color:#10b981;background:#ecfdf5;padding:3px 10px;border-radius:20px;border:1px solid #a7f3d0;font-weight:600">☁️ Sincronizado</span>
+    <div class="header-right">
+      <button class="btn btn-teal btn-sm" data-action="export">⬇️ <span class="hide-xs">Exportar</span></button>
+      <button class="btn btn-purple btn-sm" data-action="import-click">⬆️ <span class="hide-xs">Importar</span></button>
+      <input type="file" id="importFile" accept=".json" style="display:none"/>
+    </div>
+  </div>
+  <div class="content">
+    <div class="info-box">💾 <div><strong>Guardado automático activo.</strong> Usa <strong>Exportar</strong> para respaldar e <strong>Importar</strong> para restaurar en otro dispositivo.</div></div>
+    <div style="margin-bottom:22px"><div style="font-size:22px;font-weight:800;margin-bottom:4px">Mis Proveedores</div><div style="color:#6b7280">Cada proveedor tiene su inventario independiente.</div></div>
+    <div class="prov-grid">${cards}${addCard}${provs.length===0&&!STATE.showProvForm?`<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:#9ca3af"><div style="font-size:48px;margin-bottom:12px">🏪</div><div style="font-size:15px;line-height:1.7">Aún no tienes proveedores.<br/>Toca <strong>"Nuevo proveedor"</strong> para comenzar.</div></div>`:""}</div>
+  </div>
+  ${renameModal}${delModal}`;
+}
+
+// ══════════════ INVENTARIO ══════════════
+function renderInv(){
+  const p=STATE.prov, C=COLORS[p.colorIdx||0];
+  const devs=loadDevs(p.id);
+  const ins=devs.filter(d=>!d.sold), sol=devs.filter(d=>d.sold);
+  const stats={total:devs.length,inStock:ins.length,sold:sol.length,
+    stockVal:ins.reduce((s,d)=>s+Number(d.buyPrice||0),0),
+    revenue:sol.reduce((s,d)=>s+Number(d.sellPrice||0),0),
+    profit:sol.reduce((s,d)=>s+(Number(d.sellPrice||0)-Number(d.buyPrice||0)),0)};
+
+  const q=STATE.filter.toLowerCase();
+  const list=devs.filter(d=>{
+    const m=!q||[d.brand,d.model,d.specs,d.imei].some(f=>(f||"").toLowerCase().includes(q));
+    if(STATE.tab==="stock") return m&&!d.sold;
+    if(STATE.tab==="vendidos") return m&&d.sold;
+    return false;
+  });
+
+  const statsHtml=[
+    {icon:"📦",label:"En Inventario",val:stats.inStock,sub:`de ${stats.total} totales`,color:C.main},
+    {icon:"💰",label:"Valor Stock",val:fmt(stats.stockVal),sub:"precio compra",color:"#d97706"},
+    {icon:"✅",label:"Vendidos",val:stats.sold,sub:"historial",color:"#059669"},
+    {icon:"📈",label:"Ingresos",val:fmt(stats.revenue),sub:"precio venta",color:"#059669"},
+    {icon:"💎",label:"Ganancia",val:fmt(stats.profit),sub:"ingresos − costo",color:"#7c3aed"},
+  ].map(s=>`<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-label">${s.label}</div><div class="stat-value" style="color:${s.color}">${s.val}</div><div class="stat-sub">${s.sub}</div></div>`).join("");
+
+  // ── TABLA INVENTARIO ──
+  let tableHtml="";
+  if(STATE.tab==="stock"||STATE.tab==="vendidos"){
+    if(list.length===0){
+      tableHtml=`<div style="padding:44px;text-align:center;color:#9ca3af">
+        <div style="font-size:38px;margin-bottom:10px">${STATE.tab==="stock"?"📦":"🧾"}</div>
+        <div>${STATE.filter?"Sin resultados":STATE.tab==="stock"?"No hay equipos en inventario":"No hay equipos vendidos"}</div>
+        ${!STATE.filter&&STATE.tab==="stock"?`<button class="btn btn-blue" style="margin-top:14px" data-action="go-agregar">+ Agregar primer equipo</button>`:""}
+      </div>`;
+    } else {
+      const rows=list.map(d=>{
+        const mg=d.buyPrice?(((Number(d.sellPrice||0)-Number(d.buyPrice||0))/Number(d.buyPrice))*100).toFixed(1):"—";
+        const mgColor=Number(mg)>0?"#059669":"#dc2626", mgBg=Number(mg)>0?"#d1fae5":"#fee2e2";
+        const vc=STATE.tab==="vendidos"?`
+          <td style="font-size:12px;color:#6b7280">${esc(d.saleDate||"—")}</td>
+          <td>${d.payMethod==="tarjeta"?'<span class="badge badge-blue">💳 Tarjeta</span>':d.payMethod==="efectivo"?'<span class="badge badge-green">💵 Efectivo</span>':'<span style="color:#9ca3af">—</span>'}</td>
+          <td style="font-size:12px;color:#6b7280;max-width:130px" title="${esc(d.saleNote||"")}">${d.saleNote?`📝 ${d.saleNote.length>20?d.saleNote.slice(0,20)+"…":esc(d.saleNote)}`:"—"}</td>`:"";
+        return `<tr>
+          <td><div style="font-weight:700">${esc(d.brand)}</div><div style="color:#6b7280;font-size:12px">${esc(d.model)}</div></td>
+          <td><div style="font-size:12px;color:#6b7280;max-width:150px;line-height:1.4">${esc(d.specs||"—")}</div></td>
+          <td><span class="imei-cell">${esc(d.imei)}</span></td>
+          <td>${d.nota?`<span class="badge" style="background:#f0f0ff;color:#6366f1">📋 ${esc(d.nota)}</span>`:`<span style="color:#9ca3af">—</span>`}</td>
+          <td style="font-weight:600">${fmt(d.buyPrice)}</td>
+          <td style="color:${C.main};font-weight:700">${fmt(d.sellPrice)}</td>
+          <td><span class="badge" style="background:${mgBg};color:${mgColor}">${mg}%</span></td>
+          <td style="font-size:12px;color:#6b7280">${esc(d.entryDate||"")}</td>
+          <td style="font-size:12px;color:${d.saleDate?"#059669":"#9ca3af"}">${d.saleDate?`📅 ${esc(d.saleDate)}`:"—"}</td>
+          ${vc}
+          <td>${d.sold?'<span class="badge badge-green">✓ Vendido</span>':`<span class="badge" style="background:${C.light};color:${C.dark}">En stock</span>`}</td>
+          <td><div style="display:flex;gap:5px">
+            <button class="btn btn-ghost btn-sm" data-action="edit-dev" data-id="${d.id}">✏️</button>
+            ${!d.sold?`<button class="btn btn-green btn-sm" data-action="open-sale" data-id="${d.id}">Vender</button>`:""}
+            <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none" onclick="confirmarBorrarDev(${d.id},'${esc(d.brand)} ${esc(d.model)}')">🗑️</button>
+          </div></td>
+        </tr>`;
+      }).join("");
+      const vh=STATE.tab==="vendidos"?`<th>F.Venta</th><th>Pago</th><th>Nota</th>`:"";
+      tableHtml=`<div class="table-wrap"><table>
+        <thead><tr><th>Marca/Modelo</th><th>Características</th><th>IMEI</th><th>Nota</th><th>Compra</th><th>Venta</th><th>Margen</th><th>F.Ingreso</th><th>F.Venta</th>${vh}<th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>`;
+    }
+  }
+
+  // ── FORMULARIO EQUIPO ──
+  const f=STATE.form;
+  let marginBox="";
+  if(f.buyPrice&&f.sellPrice){
+    const mg=(((Number(f.sellPrice)-Number(f.buyPrice))/Number(f.buyPrice))*100).toFixed(1);
+    const pos=Number(mg)>0;
+    marginBox=`<div class="margin-box" style="background:${pos?"#d1fae5":"#fee2e2"};color:${pos?"#059669":"#dc2626"}">Margen: ${mg}% · Ganancia: ${fmt(Number(f.sellPrice)-Number(f.buyPrice))}</div>`;
+  }
+  const formHtml=`<div class="card" style="max-width:680px">
+    <div style="font-size:18px;font-weight:800;margin-bottom:20px">${STATE.editId?"✏️ Editar Equipo":"➕ Agregar Equipo"}</div>
+    <div class="form-grid">
+      <div><div class="form-label">Marca *</div><input class="inp" id="fBrand" placeholder="Apple, Samsung…" value="${esc(f.brand)}"/></div>
+      <div><div class="form-label">Modelo *</div><input class="inp" id="fModel" placeholder="iPhone 14 Pro" value="${esc(f.model)}"/></div>
+    </div>
+    <div class="form-group"><div class="form-label">Características</div><input class="inp" id="fSpecs" placeholder="128GB · Negro · Android 14" value="${esc(f.specs)}"/></div>
+    <div class="form-group"><div class="form-label">IMEI *</div><input class="inp" id="fImei" placeholder="15 dígitos" maxlength="15" value="${esc(f.imei)}" style="font-family:monospace"/></div>
+    <div class="form-group"><div class="form-label">📋 Número de Nota</div><input class="inp" id="fNota" placeholder="Ej: 1045, A-234…" value="${esc(f.nota||'')}"/></div>
+    <div class="form-grid">
+      <div><div class="form-label">Precio de Compra</div><input class="inp" type="number" id="fBuy" placeholder="0.00" value="${esc(f.buyPrice)}"/></div>
+      <div><div class="form-label">Precio de Venta</div><input class="inp" type="number" id="fSell" placeholder="0.00" value="${esc(f.sellPrice)}"/></div>
+    </div>
+    ${marginBox}
+    <div class="form-grid" style="margin-bottom:20px">
+      <div><div class="form-label">Fecha de Ingreso</div><input class="inp" type="date" id="fEntry" value="${esc(f.entryDate)}"/></div>
+      <div><div class="form-label">📅 Fecha de Venta</div><input class="inp" type="date" id="fSaleDate" value="${esc(f.saleDate||'')}"/><div style="font-size:11px;color:#9ca3af;margin-top:3px">Opcional — solo para registro</div></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-blue" data-action="save-dev">${STATE.editId?"Guardar Cambios":"Agregar al Inventario"}</button>
+      <button class="btn btn-ghost" data-action="cancel-form">Cancelar</button>
+    </div>
+  </div>`;
+
+  // ── NOTAS DE COMPRA ──
+  const notasHtml = STATE.tab==="notas" ? renderNotas(p, C) : "";
+
+  // ── MODAL VENTA ──
+  let saleModal="";
+  if(STATE.saleId){
+    const d=devs.find(x=>x.id===STATE.saleId);
+    if(d){
+      const pm=STATE.payMethod;
+      saleModal=`<div class="overlay" onclick="if(event.target===this){STATE.saleId=null;render();}"><div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Registrar Venta</div>
+        <div class="modal-sub">El equipo quedará en el historial.</div>
+        <div style="background:#f8f9fb;border-radius:11px;padding:13px 15px;margin-bottom:18px;border:1px solid #e2e6ed">
+          <div style="font-weight:700;font-size:15px">${esc(d.brand)} ${esc(d.model)}</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;font-family:monospace">IMEI: ${esc(d.imei)}</div>
+          <div style="font-size:14px;color:#059669;font-weight:700;margin-top:7px">${fmt(d.sellPrice)}</div>
+        </div>
+        <div class="form-group"><div class="form-label">Método de Pago</div>
+          <div class="pay-btns">
+            <button class="pay-btn" onclick="STATE.payMethod='efectivo';render()" style="border-color:${pm==="efectivo"?"#059669":"#e2e6ed"};background:${pm==="efectivo"?"#d1fae5":"#fff"};color:${pm==="efectivo"?"#065f46":"#6b7280"}">💵 Efectivo</button>
+            <button class="pay-btn" onclick="STATE.payMethod='tarjeta';render()" style="border-color:${pm==="tarjeta"?"#2563eb":"#e2e6ed"};background:${pm==="tarjeta"?"#dbeafe":"#fff"};color:${pm==="tarjeta"?"#1d4ed8":"#6b7280"}">💳 Tarjeta</button>
+          </div>
+        </div>
+        <div class="form-group"><div class="form-label">Fecha de Venta</div><input class="inp" type="date" id="saleDate" value="${STATE.saleDate}"/></div>
+        <div class="form-group"><div class="form-label">Nota de Venta <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">(opcional)</span></div>
+          <textarea class="inp" id="saleNote" rows="3" placeholder="Ej: incluye funda, garantía 6 meses…" style="resize:vertical;line-height:1.5">${esc(STATE.saleNote)}</textarea>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-green" style="flex:1" onclick="ejecutarVenta()">✓ Confirmar Venta</button>
+          <button class="btn btn-ghost" onclick="STATE.saleId=null;render()">Cancelar</button>
+        </div>
+      </div></div>`;
+    }
+  }
+
+  // ── MODAL BORRAR EQUIPO ──
+  let delDevModal="";
+  if(STATE.delDevId){
+    delDevModal=`<div class="overlay" onclick="if(event.target===this){STATE.delDevId=null;render();}"><div class="modal" style="max-width:380px" onclick="event.stopPropagation()">
+      <div class="modal-title">⚠️ ¿Eliminar equipo?</div>
+      <div class="modal-sub">Se eliminará <strong>"${STATE.delDevName}"</strong> permanentemente. Esta acción no se puede deshacer.</div>
+      <div style="display:flex;gap:8px;margin-top:18px">
+        <button class="btn btn-red" style="flex:1" onclick="ejecutarBorrarDev()">Sí, eliminar</button>
+        <button class="btn btn-ghost" onclick="STATE.delDevId=null;render()">Cancelar</button>
+      </div>
+    </div></div>`;
+  }
+
+  // ── MODAL NOTA DE COMPRA ──
+  let notaModal="";
+  if(STATE.modalNota){
+    const fn=STATE.formNota;
+    notaModal=`<div class="overlay" data-action="close-nota-modal"><div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">📄 Nueva Nota de Compra</div>
+      <div class="modal-sub">Registra la compra realizada al proveedor</div>
+      <div class="form-grid">
+        <div><div class="form-label">N° de Nota *</div><input class="inp" id="nNumero" placeholder="001" value="${esc(fn.numero)}"/></div>
+        <div><div class="form-label">Fecha *</div><input class="inp" type="date" id="nFecha" value="${esc(fn.fecha)}"/></div>
+      </div>
+      <div class="form-grid">
+        <div><div class="form-label">Cantidad de Equipos</div><input class="inp" type="number" id="nEquipos" placeholder="20" value="${esc(fn.equipos)}"/></div>
+        <div><div class="form-label">Monto Total *</div><input class="inp" type="number" id="nMonto" placeholder="0.00" value="${esc(fn.monto)}"/></div>
+      </div>
+      <div class="form-group"><div class="form-label">Observaciones <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">(opcional)</span></div>
+        <textarea class="inp" id="nObs" rows="2" placeholder="Modelos, condiciones, etc…" style="resize:vertical">${esc(fn.obs)}</textarea>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-orange" style="flex:1" data-action="save-nota">Guardar Nota</button>
+        <button class="btn btn-ghost" data-action="close-nota-modal">Cancelar</button>
+      </div>
+    </div></div>`;
+  }
+
+  // ── MODAL INGRESO ──
+  let ingresoModal="";
+  if(STATE.modalIngreso!==null){
+    const fi=STATE.formIngreso;
+    const pm=fi.metodo;
+    ingresoModal=`<div class="overlay" data-action="close-ingreso-modal"><div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">💰 Registrar Ingreso</div>
+      <div class="modal-sub">Ingreso recuperado de esta nota de compra</div>
+      <div class="form-group"><div class="form-label">Método</div>
+        <div class="pay-btns">
+          <button class="pay-btn" data-action="ing-efectivo" style="border-color:${pm==="efectivo"?"#059669":"#e2e6ed"};background:${pm==="efectivo"?"#d1fae5":"#fff"};color:${pm==="efectivo"?"#065f46":"#6b7280"}">💵 Efectivo</button>
+          <button class="pay-btn" data-action="ing-tarjeta" style="border-color:${pm==="tarjeta"?"#2563eb":"#e2e6ed"};background:${pm==="tarjeta"?"#dbeafe":"#fff"};color:${pm==="tarjeta"?"#1d4ed8":"#6b7280"}">💳 Tarjeta</button>
+          <button class="pay-btn" data-action="ing-transferencia" style="border-color:${pm==="transferencia"?"#7c3aed":"#e2e6ed"};background:${pm==="transferencia"?"#ede9fe":"#fff"};color:${pm==="transferencia"?"#5b21b6":"#6b7280"}">🏦 Transfer.</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div><div class="form-label">Fecha</div><input class="inp" type="date" id="iFecha" value="${esc(fi.fecha)}"/></div>
+        <div><div class="form-label">Monto *</div><input class="inp" type="number" id="iMonto" placeholder="0.00" value="${esc(fi.monto)}"/></div>
+      </div>
+      <div class="form-group"><div class="form-label">Observación <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">(opcional)</span></div>
+        <input class="inp" id="iObs" placeholder="Ej: 5 equipos vendidos en enero" value="${esc(fi.obs)}"/>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-green" style="flex:1" data-action="save-ingreso">Guardar Ingreso</button>
+        <button class="btn btn-ghost" data-action="close-ingreso-modal">Cancelar</button>
+      </div>
+    </div></div>`;
+  }
+
+  // ── MODAL ELIMINAR NOTA ──
+  let delNotaModal="";
+  if(STATE.modalDelNota!==null){
+    delNotaModal=`<div class="overlay" data-action="close-del-nota"><div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">⚠️ ¿Eliminar nota?</div>
+      <div class="modal-sub">Se eliminará la nota de compra y todos sus ingresos registrados. Esta acción no se puede deshacer.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-red" style="flex:1" data-action="confirm-del-nota">Sí, eliminar</button>
+        <button class="btn btn-ghost" data-action="close-del-nota">Cancelar</button>
+      </div>
+    </div></div>`;
+  }
+
+  const printBtns=(STATE.tab==="stock"||STATE.tab==="vendidos")?`
+    <button class="btn btn-dark btn-sm no-print" data-action="print-current">🖨️ Imprimir</button>
+    ${STATE.tab==="stock"?`<button class="btn btn-ghost btn-sm no-print" data-action="print-vendidos" style="font-size:12px">🖨️ Vendidos</button>`:""}`:
+    STATE.tab==="notas"?`<button class="btn btn-dark btn-sm no-print" data-action="print-notas">🖨️ Imprimir notas</button>`:"";
+
+  return `
+  <div style="background:${C.header};padding:0 20px" class="no-print">
+    <div style="max-width:1100px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn btn-ghost btn-sm" data-action="go-provs" style="background:#ffffff22;border-color:#ffffff33;color:#fff">← Proveedores</button>
+        <span style="font-size:17px;font-weight:800;color:#fff">📱 ${esc(p.name)}</span>
+      </div>
+      <div style="display:flex;gap:12px;font-size:13px;color:#ffffff88;align-items:center;flex-wrap:wrap">
+        <span>Stock: <strong style="color:#fff">${stats.inStock}</strong></span>
+        <span>Vendidos: <strong style="color:#fff">${stats.sold}</strong></span>
+        <span>Ganancia: <strong style="color:#fbbf24">${fmt(stats.profit)}</strong></span>
+        <span style="font-size:11px;color:#4ade80;background:#052e1688;padding:3px 9px;border-radius:20px;border:1px solid #166534">💾 Auto-guardado</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:20px 14px">
+    <div class="stats-row">${statsHtml}</div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <div class="tabs" style="margin-bottom:0">
+        ${["stock","vendidos","agregar","notas"].map(t=>`
+          <button class="tab ${STATE.tab===t?"active":""}" style="${STATE.tab===t?"background:"+C.main:""}" data-action="set-tab" data-tab="${t}">
+            ${t==="stock"?"📦 Inventario":t==="vendidos"?"✅ Vendidos":t==="agregar"?(STATE.editId?"✏️ Editar":"➕ Agregar"):"📄 Notas de Compra"}
+          </button>`).join("")}
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${(STATE.tab==="stock"||STATE.tab==="vendidos")?`<input class="inp" id="filterInp" placeholder="🔍 Buscar…" value="${esc(STATE.filter)}" style="max-width:180px"/>`:""}
+        ${printBtns}
+      </div>
+    </div>
+
+    ${STATE.tab==="agregar"?formHtml:STATE.tab==="notas"?notasHtml:`<div>${tableHtml}</div>`}
+  </div>
+  ${saleModal}${delDevModal}${notaModal}${ingresoModal}${delNotaModal}`;
+}
+
+// ══════════════ NOTAS DE COMPRA ══════════════
+function renderNotas(p, C){
+  const notas=loadNotas(p.id);
+
+  // Resumen mensual — agrupa ingresos por mes
+  const mesMap={};
+  notas.forEach(n=>{
+    (n.ingresos||[]).forEach(ing=>{
+      const mes=ing.fecha?ing.fecha.slice(0,7):"sin-fecha";
+      if(!mesMap[mes]) mesMap[mes]={ingresado:0, count:0};
+      mesMap[mes].ingresado+=Number(ing.monto||0);
+      mesMap[mes].count++;
+    });
+  });
+  const meses=Object.keys(mesMap).sort().reverse();
+
+  // Totales generales
+  const totalInvertido=notas.reduce((s,n)=>s+Number(n.monto||0),0);
+  const totalRecuperado=notas.reduce((s,n)=>s+(n.ingresos||[]).reduce((a,i)=>a+Number(i.monto||0),0),0);
+  const totalPendiente=totalInvertido-totalRecuperado;
+
+  // Tarjetas resumen notas
+  const notaSummary=`
+  <div class="stats-row" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-icon">📄</div><div class="stat-label">Notas Registradas</div><div class="stat-value" style="color:${C.main}">${notas.length}</div><div class="stat-sub">total de compras</div></div>
+    <div class="stat-card"><div class="stat-icon">💸</div><div class="stat-label">Total Invertido</div><div class="stat-value" style="color:#dc2626">${fmt(totalInvertido)}</div><div class="stat-sub">en equipos</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Total Recuperado</div><div class="stat-value" style="color:#059669">${fmt(totalRecuperado)}</div><div class="stat-sub">ingresos registrados</div></div>
+    <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-label">Por Recuperar</div><div class="stat-value" style="color:${totalPendiente>0?"#d97706":"#059669"}">${fmt(Math.max(0,totalPendiente))}</div><div class="stat-sub">saldo pendiente</div></div>
+  </div>`;
+
+  // Cards de notas
+  const notasCards=notas.length===0?`
+    <div style="text-align:center;padding:44px;color:#9ca3af">
+      <div style="font-size:38px;margin-bottom:10px">📄</div>
+      <div>No hay notas de compra registradas.</div>
+    </div>`:
+  notas.map(n=>{
+    const ingresos=n.ingresos||[];
+    const recuperado=ingresos.reduce((s,i)=>s+Number(i.monto||0),0);
+    const invertido=Number(n.monto||0);
+    const pendiente=Math.max(0,invertido-recuperado);
+    const pct=invertido>0?Math.min(100,(recuperado/invertido)*100):0;
+    const isOpen=STATE.notaExpandida===n.id;
+
+    const ingresosRows=ingresos.length===0?`<div style="color:#9ca3af;font-size:13px;padding:10px 0">Sin ingresos registrados aún.</div>`:
+    ingresos.map((ing,idx)=>`
+      <div class="ingreso-row">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${fmt(ing.monto)}</div>
+          <div style="font-size:11px;color:#6b7280">${ing.fecha||"—"} · ${ing.metodo==="tarjeta"?"💳 Tarjeta":ing.metodo==="transferencia"?"🏦 Transferencia":"💵 Efectivo"}</div>
+          ${ing.obs?`<div style="font-size:11px;color:#9ca3af;margin-top:2px">📝 ${esc(ing.obs)}</div>`:""}
+        </div>
+        <button class="btn btn-ghost btn-sm" style="border-color:#fca5a5;color:#dc2626" data-action="del-ingreso" data-nid="${n.id}" data-idx="${idx}">✕</button>
+      </div>`).join("");
+
+    return `<div class="nota-card">
+      <div class="nota-header" data-action="toggle-nota" data-id="${n.id}">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="width:40px;height:40px;border-radius:10px;background:#ffedd5;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📄</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">Nota #${esc(n.numero)}</div>
+            <div style="font-size:12px;color:#6b7280">${esc(n.fecha)} · ${n.equipos?n.equipos+" equipos":""}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="badge" style="background:#fee2e2;color:#dc2626">Invertido: ${fmt(n.monto)}</span>
+            <span class="badge badge-green">Recuperado: ${fmt(recuperado)}</span>
+            ${pendiente>0?`<span class="badge badge-orange">Pendiente: ${fmt(pendiente)}</span>`:`<span class="badge badge-green">✓ Recuperado</span>`}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
+          <button class="btn btn-ghost btn-sm" data-action="del-nota" data-id="${n.id}">🗑️</button>
+          <span style="color:#9ca3af;font-size:18px">${isOpen?"▲":"▼"}</span>
+        </div>
+      </div>
+      ${isOpen?`<div class="nota-body">
+        ${n.obs?`<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;font-size:13px;color:#92400e;margin-bottom:14px">📝 ${esc(n.obs)}</div>`:""}
+        <div style="margin-bottom:10px">
+          <div style="font-size:11px;color:#6b7280;font-weight:700;margin-bottom:4px">PROGRESO DE RECUPERACIÓN</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#6b7280;margin-bottom:4px"><span>${pct.toFixed(1)}% recuperado</span><span>${fmt(recuperado)} de ${fmt(invertido)}</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${pct>=100?"#059669":pct>=50?"#d97706":"#0f62fe"}"></div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">Ingresos Registrados</div>
+        ${ingresosRows}
+        <button class="btn btn-green btn-sm" style="margin-top:12px" data-action="open-ingreso" data-nid="${n.id}">+ Registrar Ingreso</button>
+      </div>`:""}
+    </div>`;
+  }).join("");
+
+  // Resumen mensual
+  const resumenMensual=meses.length===0?"":
+  `<div style="margin-top:28px">
+    <div style="font-size:16px;font-weight:800;margin-bottom:14px">📅 Resumen Mensual de Ingresos</div>
+    ${meses.map(mes=>`
+      <div class="mes-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:700;font-size:15px">${mesLabel(mes)}</div><div style="font-size:12px;color:#6b7280">${mesMap[mes].count} ingreso${mesMap[mes].count!==1?"s":""} registrado${mesMap[mes].count!==1?"s":""}</div></div>
+          <div style="text-align:right"><div style="font-size:18px;font-weight:800;color:#059669">${fmt(mesMap[mes].ingresado)}</div><div style="font-size:11px;color:#9ca3af">recuperado</div></div>
+        </div>
+      </div>`).join("")}
+  </div>`;
+
+  return `
+  ${notaSummary}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:16px;font-weight:800">Notas de Compra</div>
+    <button class="btn btn-orange" data-action="open-nota-modal">+ Nueva Nota</button>
+  </div>
+  ${notasCards}
+  ${resumenMensual}`;
+}
+
+// ══════════════ EXPORTAR / IMPORTAR ══════════════
+function exportar(){
+  const provs=loadProvs();
+  if(!provs.length){toast("No hay datos para exportar","err");return;}
+  const data={version:2,exportedAt:nowStr(),proveedores:provs.map(p=>({
+    info:p, devices:loadDevs(p.id), nextId:loadNid(p.id),
+    notas:loadNotas(p.id), nextNid:loadNnid(p.id)
+  }))};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="phonestock_respaldo_"+today()+".json"; a.click();
+  URL.revokeObjectURL(url);
+  toast("Respaldo exportado ✓");
+}
+
+function importar(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.version||!Array.isArray(data.proveedores)) throw new Error();
+      saveProvs(data.proveedores.map(p=>p.info));
+      data.proveedores.forEach(p=>{
+        saveDevs(p.info.id,p.devices||[]);
+        saveNid(p.info.id,p.nextId||1);
+        saveNotas(p.info.id,p.notas||[]);
+        saveNnid(p.info.id,p.nextNid||1);
+      });
+      toast("Respaldo importado ✓"); render();
+    }catch(e){toast("Archivo inválido","err");}
+  };
+  reader.readAsText(file);
+}
+
+// ══════════════ IMPRESIÓN ══════════════
+function imprimir(tipo){
+  const p=STATE.prov, devs=loadDevs(p.id);
+  const lista=tipo==="stock"?devs.filter(d=>!d.sold):devs.filter(d=>d.sold);
+  const titulo=tipo==="stock"?"Equipos en Existencia":"Equipos Vendidos";
+  const total=lista.reduce((s,d)=>s+Number(tipo==="stock"?d.buyPrice:d.sellPrice||0),0);
+  const ganancia=tipo==="vendidos"?lista.reduce((s,d)=>s+(Number(d.sellPrice||0)-Number(d.buyPrice||0)),0):null;
+  const heads=tipo==="stock"?`<th>#</th><th>Marca</th><th>Modelo</th><th>IMEI</th><th>Características</th><th>Compra</th><th>Venta</th><th>Margen</th><th>F.Ingreso</th>`:`<th>#</th><th>Marca</th><th>Modelo</th><th>IMEI</th><th>Características</th><th>Compra</th><th>Venta</th><th>Margen</th><th>F.Ingreso</th><th>F.Venta</th><th>Pago</th><th>Nota</th>`;
+  const rows=lista.map((d,i)=>{
+    const mg=d.buyPrice?(((Number(d.sellPrice||0)-Number(d.buyPrice||0))/Number(d.buyPrice))*100).toFixed(1)+"%":"—";
+    const ex=tipo==="vendidos"?`<td>${d.saleDate||"—"}</td><td>${d.payMethod==="tarjeta"?"💳 Tarjeta":d.payMethod==="efectivo"?"💵 Efectivo":"—"}</td><td>${d.saleNote||"—"}</td>`:"";
+    return `<tr><td>${i+1}</td><td><strong>${d.brand||""}</strong></td><td>${d.model||""}</td><td style="font-family:monospace;font-size:11px">${d.imei||""}</td><td>${d.specs||"—"}</td><td>${fmt(d.buyPrice)}</td><td><strong>${fmt(d.sellPrice)}</strong></td><td>${mg}</td><td>${d.entryDate||""}</td>${ex}</tr>`;
+  }).join("");
+  const summary=tipo==="stock"?`Equipos: <strong>${lista.length}</strong> &nbsp;|&nbsp; Valor en stock: <strong>${fmt(total)}</strong>`:`Vendidos: <strong>${lista.length}</strong> &nbsp;|&nbsp; Ingresos: <strong>${fmt(total)}</strong> &nbsp;|&nbsp; Ganancia: <strong>${fmt(ganancia)}</strong>`;
+  abrirVentanaImpresion(`${p.name} — ${titulo}`, `<table><thead><tr>${heads}</tr></thead><tbody>${rows}</tbody></table><div class="smry">${summary}</div>`, p.name, titulo);
+}
+
+function imprimirNotas(){
+  const p=STATE.prov;
+  const notas=loadNotas(p.id);
+  const totalInv=notas.reduce((s,n)=>s+Number(n.monto||0),0);
+  const totalRec=notas.reduce((s,n)=>s+(n.ingresos||[]).reduce((a,i)=>a+Number(i.monto||0),0),0);
+  const rows=notas.map((n,i)=>{
+    const rec=(n.ingresos||[]).reduce((a,i)=>a+Number(i.monto||0),0);
+    const pend=Math.max(0,Number(n.monto||0)-rec);
+    const ingrList=(n.ingresos||[]).map(ing=>`${ing.fecha}: ${fmt(ing.monto)} (${ing.metodo})`).join(" | ")||"Sin ingresos";
+    return `<tr><td>${i+1}</td><td><strong>#${n.numero}</strong></td><td>${n.fecha||"—"}</td><td>${n.equipos||"—"}</td><td>${fmt(n.monto)}</td><td style="color:#059669"><strong>${fmt(rec)}</strong></td><td style="color:${pend>0?"#d97706":"#059669"}">${fmt(pend)}</td><td style="font-size:11px">${ingrList}</td></tr>`;
+  }).join("");
+  const content=notas.length===0?`<p style="color:#888;padding:30px 0;text-align:center">No hay notas registradas.</p>`:`
+    <table><thead><tr><th>#</th><th>Nota</th><th>Fecha</th><th>Equipos</th><th>Invertido</th><th>Recuperado</th><th>Pendiente</th><th>Ingresos</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="smry">Total invertido: <strong>${fmt(totalInv)}</strong> &nbsp;|&nbsp; Total recuperado: <strong>${fmt(totalRec)}</strong> &nbsp;|&nbsp; Pendiente: <strong>${fmt(Math.max(0,totalInv-totalRec))}</strong></div>`;
+  abrirVentanaImpresion(`${p.name} — Notas de Compra`, content, p.name, "Notas de Compra");
+}
+
+function abrirVentanaImpresion(title, content, provName, tipo){
+  const w=window.open("","_blank");
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>${title}</title>
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;color:#111;padding:24px 28px;font-size:12px}
+  .hdr{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end}
+  .ttl{font-size:20px;font-weight:800}.sub{font-size:11px;color:#555;margin-top:3px}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th{background:#1e293b;color:#fff;padding:8px 9px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+  td{border:1px solid #d1d5db;padding:7px 9px;vertical-align:top}tr:nth-child(even) td{background:#f9fafb}
+  .smry{margin-top:16px;padding:10px 14px;background:#f3f4f6;border-radius:7px;font-size:12px}
+  .ftr{margin-top:18px;font-size:10px;color:#999;border-top:1px solid #e5e7eb;padding-top:8px;display:flex;justify-content:space-between}
+  @media print{.pb{display:none}}</style></head><body>
+  <div class="hdr"><div><div class="ttl">📱 ${provName} — ${tipo}</div><div class="sub">Generado: ${nowStr()}</div></div><div style="font-size:12px;font-weight:700;color:#555">PHONESTOCK</div></div>
+  ${content}
+  <div class="ftr"><span>PHONESTOCK · Sistema de Inventario</span><span>Proveedor: ${provName}</span></div><br/>
+  <button class="pb" onclick="window.print()" style="background:#1e293b;color:#fff;border:none;padding:9px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;margin-right:6px">🖨️ Imprimir / PDF</button>
+  <button class="pb" onclick="window.close()" style="background:#f3f4f6;color:#374151;border:1px solid #d1d5db;padding:9px 18px;border-radius:7px;font-size:13px;cursor:pointer">Cerrar</button>
+  
+<style>
+#__login_inv {
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+</style>
+<div id="__login_inv">
+  <div style="background:#fff;border-radius:20px;padding:40px 32px;width:90%;max-width:360px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.4)">
+    <div style="font-size:56px;margin-bottom:12px">📦</div>
+    <div style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:4px">PhoneStock</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:28px">Control de Tiendas HCT</div>
+    <input type="password" id="__pw_inv"
+      placeholder="Contraseña"
+      style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;text-align:center;outline:none;margin-bottom:10px;box-sizing:border-box"
+      onkeydown="if(event.key==='Enter')__login_inv()"/>
+    <div id="__err_inv" style="display:none;color:#dc2626;font-size:13px;margin-bottom:10px;font-weight:600">
+      ⚠️ Contraseña incorrecta
+    </div>
+    <button
+      onclick="__login_inv()"
+      style="width:100%;padding:14px;background:#1e293b;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">
+      Entrar →
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = '__auth_inv';
+  var el  = document.getElementById('__login_inv');
+  if(sessionStorage.getItem(KEY) === 'si'){
+    el.style.display = 'none';
+  } else {
+    setTimeout(function(){
+      var pw = document.getElementById('__pw_inv');
+      if(pw) pw.focus();
+    }, 400);
+  }
+  window.__login_inv = function(){
+    var v = document.getElementById('__pw_inv').value;
+    if(v === 'CTRL.INVENTARIO'){
+      sessionStorage.setItem(KEY, 'si');
+      el.style.display = 'none';
+    } else {
+      document.getElementById('__err_inv').style.display = 'block';
+      document.getElementById('__pw_inv').value = '';
+      document.getElementById('__pw_inv').focus();
+    }
+  };
+})();
+</script>
+</body></html>`);
+  w.document.close();
+}
+
+// ══════════════ TOAST ══════════════
+function toast(msg,type="ok"){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.style.background=type==="err"?"#dc2626":"#1e293b";
+  t.textContent=(type==="err"?"⚠️ ":"✓ ")+msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+
+// ══════════════ EVENTOS ══════════════
+function bindEvents(){
+  document.getElementById("app").addEventListener("click",function(e){
+    // Primero buscar el elemento más cercano con data-action
+    const el=e.target.closest("[data-action]");
+    if(!el) return;
+    const a=el.dataset.action;
+
+    // PROVEEDORES — acciones internas PRIMERO (antes de open-prov)
+    if(a==="show-prov-form"){STATE.showProvForm=true;render();setTimeout(()=>document.getElementById("newProvName")?.focus(),50);return;}
+    if(a==="cancel-prov-form"){STATE.showProvForm=false;STATE.newProvName="";render();return;}
+    if(a==="rename-prov"){
+      e.stopPropagation();
+      STATE.editProv={id:Number(el.dataset.id),name:el.dataset.name};
+      render();
+      setTimeout(()=>document.getElementById("renameInput")?.focus(),50);
+      return;
+    }
+    if(a==="del-prov"){
+      e.stopPropagation();
+      STATE.confirmDel={id:Number(el.dataset.id),name:el.dataset.name};
+      render();
+      return;
+    }
+    if(a==="close-del"){STATE.confirmDel=null;render();return;}
+    if(a==="close-rename"){STATE.editProv=null;render();return;}
+
+    // open-prov AL FINAL para no interceptar botones internos
+    if(a==="open-prov"){
+      const id=Number(el.dataset.id);
+      STATE.prov=loadProvs().find(function(p){return p.id===id;});
+      STATE.screen="inv";STATE.tab="stock";STATE.filter="";STATE.editId=null;STATE.form=emptyForm();STATE.notaExpandida=null;
+      render();
+      return;
+    }
+    if(a==="save-prov"){
+      var provName=(document.getElementById("newProvName")?.value||"").trim();
+      if(!provName){toast("Escribe un nombre","err");return;}
+      var provs=CACHE_PS.provs||[];
+      var newId=Date.now();
+      CACHE_PS.provs=[...provs,{id:newId,name:provName,colorIdx:provs.length%COLORS.length,createdAt:today()}];
+      STATE.showProvForm=false;STATE.newProvName="";
+      guardarPS();
+      render();
+      toast("Proveedor agregado ✓");
+    }
+    if(a==="confirm-rename"){
+      var renName=(document.getElementById("renameInput")?.value||"").trim();
+      if(!renName){toast("Escribe un nombre","err");return;}
+      CACHE_PS.provs=(CACHE_PS.provs||[]).map(function(p){return p.id===STATE.editProv.id?Object.assign({},p,{name:renName}):p;});
+      STATE.editProv=null;
+      guardarPS();
+      render();
+      toast("Renombrado ✓");
+    }
+    if(a==="confirm-del"){
+      var delId=STATE.confirmDel.id;
+      CACHE_PS.provs=(CACHE_PS.provs||[]).filter(function(p){return p.id!==delId;});
+      delete CACHE_PS.devs[String(delId)]; delete CACHE_PS.devs[delId];
+      delete CACHE_PS.nids[String(delId)]; delete CACHE_PS.nids[delId];
+      delete CACHE_PS.notas[String(delId)]; delete CACHE_PS.notas[delId];
+      delete CACHE_PS.nnids[String(delId)]; delete CACHE_PS.nnids[delId];
+      STATE.confirmDel=null;
+      guardarPS();
+      render();
+      toast("Proveedor eliminado");
+    }
+    if(a==="export"){exportar();}
+    if(a==="import-click"){document.getElementById("importFile")?.click();}
+
+    // INVENTARIO
+    if(a==="go-provs"){STATE.screen="provs";render();}
+    if(a==="set-tab"){STATE.tab=el.dataset.tab;STATE.editId=null;STATE.form=emptyForm();STATE.filter="";render();}
+    if(a==="go-agregar"){STATE.tab="agregar";render();}
+    if(a==="edit-dev"){const id=Number(el.dataset.id);const d=loadDevs(STATE.prov.id).find(x=>x.id===id);STATE.editId=id;STATE.form={brand:d.brand,model:d.model,specs:d.specs,imei:d.imei,buyPrice:d.buyPrice,sellPrice:d.sellPrice,entryDate:d.entryDate,nota:d.nota||"",saleDate:d.saleDate||""};STATE.tab="agregar";render();}
+    if(a==="cancel-form"){STATE.editId=null;STATE.form=emptyForm();STATE.tab="stock";render();}
+    if(a==="save-dev"){
+      var brand2=(document.getElementById("fBrand")?.value||"").trim();
+      var model2=(document.getElementById("fModel")?.value||"").trim();
+      var imei2=(document.getElementById("fImei")?.value||"").trim();
+      if(!brand2||!model2||!imei2){toast("Marca, modelo e IMEI son requeridos","err");return;}
+      var dev2={brand:brand2,model:model2,imei:imei2,
+        specs:document.getElementById("fSpecs")?.value||"",
+        buyPrice:document.getElementById("fBuy")?.value||0,
+        sellPrice:document.getElementById("fSell")?.value||0,
+        entryDate:document.getElementById("fEntry")?.value||today(),
+        nota:document.getElementById("fNota")?.value||"",
+        saleDate:document.getElementById("fSaleDate")?.value||""};
+      var pid2=STATE.prov.id;
+      var devs2=CACHE_PS.devs[pid2]||[];
+      if(STATE.editId){
+        devs2=devs2.map(function(d){return d.id===STATE.editId?Object.assign({},d,dev2):d;});
+        toast("Equipo actualizado ✓");
+      } else {
+        var nid2=CACHE_PS.nids[pid2]||1;
+        devs2=[Object.assign({},dev2,{id:nid2,sold:false,saleDate:"",payMethod:"",saleNote:""}),...devs2];
+        CACHE_PS.nids[pid2]=nid2+1;
+        toast("Equipo agregado ✓");
+      }
+      CACHE_PS.devs[pid2]=devs2;
+      STATE.editId=null;STATE.form=emptyForm();STATE.tab="stock";
+      guardarPS();
+      render();
+    }
+    if(a==="open-sale"){STATE.saleId=Number(el.dataset.id);STATE.saleDate=today();STATE.payMethod="efectivo";STATE.saleNote="";render();}
+    if(a==="close-sale"){STATE.saleId=null;render();}
+    if(a==="pay-efectivo"){STATE.payMethod="efectivo";render();}
+    if(a==="pay-tarjeta"){STATE.payMethod="tarjeta";render();}
+    if(a==="confirm-sale"){
+      var sd=document.getElementById("saleDate")?.value||today();
+      var sn=document.getElementById("saleNote")?.value||"";
+      var pidS=STATE.prov.id;
+      CACHE_PS.devs[pidS]=(CACHE_PS.devs[pidS]||[]).map(function(d){
+        return d.id===STATE.saleId?Object.assign({},d,{sold:true,saleDate:sd,payMethod:STATE.payMethod,saleNote:sn}):d;
+      });
+      STATE.saleId=null;
+      guardarPS();
+      render();
+      toast("Equipo vendido ✓");
+    }
+    if(a==="print-current"){imprimir(STATE.tab==="stock"?"stock":"vendidos");}
+    if(a==="print-vendidos"){imprimir("vendidos");}
+    if(a==="print-notas"){imprimirNotas();}
+
+    // NOTAS
+    if(a==="toggle-nota"){const id=Number(el.dataset.id);STATE.notaExpandida=STATE.notaExpandida===id?null:id;render();}
+    if(a==="open-nota-modal"){STATE.modalNota=true;STATE.formNota=emptyNota();render();}
+    if(a==="close-nota-modal"){STATE.modalNota=false;render();}
+    if(a==="save-nota"){
+      const numero=(document.getElementById("nNumero")?.value||"").trim();
+      const monto=document.getElementById("nMonto")?.value||"";
+      if(!numero||!monto){toast("Número de nota y monto son requeridos","err");return;}
+      const pid=STATE.prov.id;
+      const nid=loadNnid(pid);
+      const nota={id:nid,numero,fecha:document.getElementById("nFecha")?.value||today(),equipos:document.getElementById("nEquipos")?.value||"",monto,obs:document.getElementById("nObs")?.value||"",ingresos:[],creadoEn:today()};
+      saveNotas(pid,[...loadNotas(pid),nota]);
+      saveNnid(pid,nid+1);
+      STATE.modalNota=false;STATE.notaExpandida=nid;render();toast("Nota de compra registrada ✓");
+    }
+    if(a==="del-nota"){STATE.modalDelNota=Number(el.dataset.id);render();}
+    if(a==="close-del-nota"){STATE.modalDelNota=null;render();}
+    if(a==="confirm-del-nota"){const pid=STATE.prov.id;saveNotas(pid,loadNotas(pid).filter(n=>n.id!==STATE.modalDelNota));STATE.modalDelNota=null;STATE.notaExpandida=null;render();toast("Nota eliminada");}
+
+    // INGRESOS
+    if(a==="open-ingreso"){STATE.modalIngreso=Number(el.dataset.nid);STATE.formIngreso=emptyIngreso();render();}
+    if(a==="close-ingreso-modal"){STATE.modalIngreso=null;render();}
+    if(a==="ing-efectivo"){STATE.formIngreso.metodo="efectivo";render();}
+    if(a==="ing-tarjeta"){STATE.formIngreso.metodo="tarjeta";render();}
+    if(a==="ing-transferencia"){STATE.formIngreso.metodo="transferencia";render();}
+    if(a==="save-ingreso"){
+      const monto=document.getElementById("iMonto")?.value||"";
+      if(!monto){toast("El monto es requerido","err");return;}
+      const pid=STATE.prov.id;
+      const ingreso={fecha:document.getElementById("iFecha")?.value||today(),monto,metodo:STATE.formIngreso.metodo,obs:document.getElementById("iObs")?.value||""};
+      const notas=loadNotas(pid).map(n=>n.id===STATE.modalIngreso?{...n,ingresos:[...(n.ingresos||[]),ingreso]}:n);
+      saveNotas(pid,notas);STATE.modalIngreso=null;render();toast("Ingreso registrado ✓");
+    }
+    if(a==="del-ingreso"){
+      const pid=STATE.prov.id;
+      const nid=Number(el.dataset.nid);
+      const idx=Number(el.dataset.idx);
+      const notas=loadNotas(pid).map(n=>n.id===nid?{...n,ingresos:(n.ingresos||[]).filter((_,i)=>i!==idx)}:n);
+      saveNotas(pid,notas);render();toast("Ingreso eliminado");
+    }
+  });
+
+  document.getElementById("filterInp")?.addEventListener("input",function(){STATE.filter=this.value;render();});
+  document.getElementById("fBuy")?.addEventListener("input",function(){STATE.form.buyPrice=this.value;STATE.form.sellPrice=document.getElementById("fSell")?.value||"";renderMarginBox();});
+  document.getElementById("fSell")?.addEventListener("input",function(){STATE.form.sellPrice=this.value;STATE.form.buyPrice=document.getElementById("fBuy")?.value||"";renderMarginBox();});
+  document.getElementById("importFile")?.addEventListener("change",function(){if(this.files[0])importar(this.files[0]);});
+}
+
+function renderMarginBox(){
+  const buy=Number(STATE.form.buyPrice),sell=Number(STATE.form.sellPrice);
+  let box=document.querySelector(".margin-box");
+  if(!box){box=document.createElement("div");box.className="margin-box";const cancelBtn=document.querySelector("[data-action='cancel-form']");if(cancelBtn)cancelBtn.parentElement.parentElement.insertBefore(box,cancelBtn.parentElement);}
+  if(buy&&sell){const mg=(((sell-buy)/buy)*100).toFixed(1);const pos=Number(mg)>0;box.style.background=pos?"#d1fae5":"#fee2e2";box.style.color=pos?"#059669":"#dc2626";box.textContent=`Margen: ${mg}% · Ganancia: ${fmt(sell-buy)}`;box.style.display="block";}
+  else{box.style.display="none";}
+}
+
+cargarPhonestock();
+</script>
+</body>
+</html>

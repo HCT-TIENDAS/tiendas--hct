@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💰 Utilidades — T Covers & Hey Covers</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#111827;font-size:14px}
+input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+#app{min-height:100vh}
+
+/* HEADER */
+.header{background:#1e293b;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.header-title{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.header-right{display:flex;gap:8px;align-items:center}
+
+/* BOTONES */
+.btn{cursor:pointer;border:none;border-radius:9px;font-weight:600;padding:9px 18px;transition:opacity .15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{opacity:.85}
+.btn-blue{background:#0f62fe;color:#fff}
+.btn-green{background:#059669;color:#fff}
+.btn-teal{background:#0d9488;color:#fff}
+.btn-purple{background:#7c3aed;color:#fff}
+.btn-red{background:#dc2626;color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid #d1d5db;color:#374151}
+.btn-ghost:hover{border-color:#0f62fe;color:#0f62fe}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* LAYOUT */
+.content{max-width:980px;margin:0 auto;padding:22px 14px}
+.card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;padding:14px 16px}
+.stat-icon{font-size:22px;margin-bottom:4px}
+.stat-label{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.stat-value{font-size:20px;font-weight:800}
+.stat-sub{font-size:10px;color:#9ca3af;margin-top:2px}
+
+/* TIENDA TABS */
+.store-tabs{display:flex;gap:0;margin-bottom:22px;border-radius:12px;overflow:hidden;border:1.5px solid #e2e6ed;background:#fff}
+.store-tab{flex:1;padding:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;border:none;background:transparent;transition:all .2s;color:#6b7280}
+.store-tab.active{color:#fff}
+.store-tab:first-child{border-right:1.5px solid #e2e6ed}
+
+/* MES CARD */
+.mes-card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;margin-bottom:12px;overflow:hidden}
+.mes-header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;flex-wrap:wrap;gap:8px}
+.mes-header:hover{background:#f9fafb}
+.mes-body{border-top:1px solid #f3f4f6;padding:16px}
+.socio-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:9px;margin-bottom:6px}
+.socio-row:last-child{margin-bottom:0}
+
+/* FORM */
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-label{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em}
+.inp{background:#fff;border:1.5px solid #d1d5db;border-radius:9px;padding:9px 12px;color:#111827;width:100%;transition:border .15s}
+.inp:focus{border-color:#0f62fe}
+.inp::placeholder{color:#9ca3af}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-green{background:#d1fae5;color:#065f46}
+.badge-red{background:#fee2e2;color:#dc2626}
+.badge-gray{background:#f3f4f6;color:#374151}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:#0007;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:20px;padding:13px 20px;border-radius:11px;font-size:14px;font-weight:700;color:#fff;z-index:200;box-shadow:0 6px 20px #0003;animation:slideUp .2s ease}
+@keyframes slideUp{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+
+/* ANUAL */
+.anual-card{background:#fff;border:1px solid #e2e6ed;border-radius:14px;padding:0;overflow:hidden;margin-bottom:12px}
+.anual-header{background:#1e293b;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.anual-row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid #f3f4f6;font-size:13px}
+.anual-row:last-child{border-bottom:none}
+
+.info-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:11px 16px;margin-bottom:20px;display:flex;gap:10px;font-size:13px;color:#166534;line-height:1.5}
+
+@media print{.no-print{display:none!important}body{background:#fff}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ── UTILIDADES ──
+function today(){return new Date().toISOString().split("T")[0];}
+function nowStr(){return new Date().toLocaleString("es-MX");}
+function fmt(n){return "$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2});}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+const MESES=["","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const SOCIOS=["Socio 1","Socio 2","Socio 3"];
+const SOCIO_COLORS=["#0f62fe","#059669","#7c3aed"];
+const SOCIO_BG=["#dbeafe","#d1fae5","#ede9fe"];
+const SOCIO_TEXT=["#1d4ed8","#065f46","#5b21b6"];
+
+const TIENDAS=[
+  {id:"tc",  name:"T Covers",   emoji:"🏪", color:"#6366f1", light:"#f0f0ff", dark:"#4f46e5", header:"#1e3a5f",
+   sk:{r:"tcv_rec", t:"tcv_tel", g:"tcv_gas", m:"tcv_meta"}},
+  {id:"hc",  name:"Hey Covers", emoji:"🛍️", color:"#059669", light:"#f0fdf4", dark:"#047857", header:"#064e3b",
+   sk:{r:"hcv_rec", t:"hcv_tel", g:"hcv_gas", m:"hcv_meta"}},
+  // Agrega más tiendas aquí siguiendo el mismo formato:
+  // {id:"mc", name:"Mamba Case", emoji:"🐍", color:"#dc2626", light:"#fff5f5", dark:"#b91c1c", header:"#450a0a",
+  //  sk:{r:"mbc_rec", t:"mbc_tel", g:"mbc_gas", m:"mbc_meta"}},
+];
+
+// ── STORAGE ──
+// ── FIREBASE ──
+const firebaseConfig = {
+  apiKey: "AIzaSyCNRVn69bwQnQBRQ_djoIgr3DvQOkBZSJU",
+  authDomain: "dash-tiendas-hct.firebaseapp.com",
+  projectId: "dash-tiendas-hct",
+  storageBucket: "dash-tiendas-hct.firebasestorage.app",
+  messagingSenderId: "38162326185",
+  appId: "1:38162326185:web:e91d14d674a26543557fb8"
+};
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+db.enablePersistence().catch(function(){});
+
+var CACHE_U = {data:{tc:[],hc:[]}, nid:1};
+
+async function cargarUtilidades(){
+  document.getElementById("app").innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:16px;color:#0f62fe"><div style="font-size:48px">⏳</div><div style="font-weight:700;font-size:16px">Cargando datos...</div></div>';
+  var intentos=0;
+  async function intentar(){
+    try {
+      // Cargar utilidades
+      var snap = await db.collection("utilidades").doc("datos").get();
+      if(snap.exists){ var d=snap.data(); CACHE_U.data=d.data||{tc:[],hc:[]}; CACHE_U.nid=d.nid||1; }
+      // Cargar datos de todas las tiendas para el comparativo
+      await cargarTiendas();
+      render();
+    } catch(e) {
+      intentos++;
+      if(intentos<3){
+        setTimeout(intentar,1000);
+      } else {
+        var local=localStorage.getItem("util_cache");
+        if(local){try{CACHE_U=JSON.parse(local);}catch(ex){}}
+        render();
+        setTimeout(function(){toast("Modo offline","warn");},500);
+      }
+    }
+  }
+  intentar();
+}
+
+async function guardarUtilidades(){
+  localStorage.setItem("util_cache", JSON.stringify(CACHE_U));
+  try {
+    await db.collection("utilidades").doc("datos").set(CACHE_U);
+    var ind=document.getElementById("syncIndU");
+    if(ind){ind.textContent="☁️ Guardado";ind.style.color="#10b981";}
+    setTimeout(function(){var i=document.getElementById("syncIndU");if(i)i.textContent="☁️ Sincronizado";},2000);
+  } catch(e) {
+    var ind2=document.getElementById("syncIndU");
+    if(ind2){ind2.textContent="⚠️ Solo local";ind2.style.color="#f59e0b";}
+  }
+}
+
+function loadData(){return CACHE_U.data||{tc:[],hc:[]};}
+function saveData(d){CACHE_U.data=d;guardarUtilidades();}
+function loadNid(){return CACHE_U.nid||1;}
+function saveNid(n){CACHE_U.nid=n;guardarUtilidades();}
+function lsGet(){return null;}
+function lsSet(){}
+
+// ── ESTADO ──
+let STATE={
+  tienda:"tc",
+  vista:"meses",      // meses | anual | comparativo
+  anio: new Date().getFullYear(),
+  expandido:null,
+  modal:false,
+  modalDel:null,
+  form:{mes:"", anio:String(new Date().getFullYear()), utilidad:"", notas:""},
+  cmpMes: new Date().toISOString().slice(0,7),
+  cmpAnio: new Date().getFullYear(),
+  tcMes: new Date().toISOString().slice(0,7),
+  hcMes: new Date().toISOString().slice(0,7), // mes para comparativo
+};
+
+// ── RENDER COMPARATIVO ──
+function renderComparativo(){
+  var data=loadData();
+  var anio=STATE.cmpAnio;
+  var ML=["","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
+  // 12 meses del año seleccionado
+  var meses=[1,2,3,4,5,6,7,8,9,10,11,12];
+
+  // Datos por tienda para el año
+  var tots=TIENDAS.map(function(t){
+    var regs=data[t.id]||[];
+    var delAnio=regs.filter(function(r){return r.anio===anio;});
+    var total=delAnio.reduce(function(s,r){return s+Number(r.utilidad||0);},0);
+    var totalHist=regs.reduce(function(s,r){return s+Number(r.utilidad||0);},0);
+    var prom=delAnio.length>0?(total/delAnio.length):0;
+    var mejor=delAnio.length>0?delAnio.reduce(function(a,b){return Number(a.utilidad||0)>=Number(b.utilidad||0)?a:b;}):null;
+    // Valor por mes (null si no hay dato)
+    var porMes=meses.map(function(m){
+      var r=delAnio.find(function(x){return x.mes===m;});
+      return r?Number(r.utilidad||0):null;
+    });
+    return {t:t,regs:regs,delAnio:delAnio,total:total,totalHist:totalHist,prom:prom,mejor:mejor,porMes:porMes};
+  });
+
+  // Años disponibles con datos
+  var aniosSet=new Set([anio]);
+  TIENDAS.forEach(function(t){
+    (data[t.id]||[]).forEach(function(r){aniosSet.add(r.anio);});
+  });
+  var aniosDisp=Array.from(aniosSet).sort();
+  var anioMin=Math.min.apply(null,aniosDisp);
+  var anioMax=Math.max.apply(null,aniosDisp);
+
+  var sinDatos=tots.every(function(d){return d.delAnio.length===0;});
+
+  // ── GRÁFICA DE LÍNEAS SVG ──
+  var W=560,H=180,PAD={t:20,r:20,b:30,l:60};
+  var gW=W-PAD.l-PAD.r, gH=H-PAD.t-PAD.b;
+
+  // Máximo valor para escalar
+  var allVals=[];
+  tots.forEach(function(d){d.porMes.forEach(function(v){if(v!==null)allVals.push(v);});});
+  var maxVal=allVals.length>0?Math.max.apply(null,allVals):1;
+  if(maxVal===0)maxVal=1;
+
+  function xPos(m){return PAD.l+(((m-1)/(11))*gW);}
+  function yPos(v){return PAD.t+(gH-(v/maxVal)*gH);}
+
+  // Líneas de guía horizontales
+  var guias="";
+  [0,0.25,0.5,0.75,1].forEach(function(p){
+    var y=PAD.t+gH-(p*gH);
+    var val=p*maxVal;
+    guias+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="#f1f5f9" stroke-width="1"/>';
+    guias+='<text x="'+(PAD.l-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#9ca3af">'+fmt(val).replace("$","$")+'</text>';
+  });
+
+  // Etiquetas meses eje X
+  var ejeX="";
+  meses.forEach(function(m){
+    var x=xPos(m);
+    ejeX+='<text x="'+x+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="#9ca3af">'+ML[m]+'</text>';
+    ejeX+='<line x1="'+x+'" y1="'+PAD.t+'" x2="'+x+'" y2="'+(PAD.t+gH)+'" stroke="#f8fafc" stroke-width="1"/>';
+  });
+
+  // Líneas y puntos por tienda
+  var lineas="";
+  tots.forEach(function(d){
+    // Construir path de línea (solo conectar puntos con datos)
+    var pathD="";
+    var puntos="";
+    var prev=null;
+    meses.forEach(function(m,i){
+      var v=d.porMes[i];
+      if(v!==null){
+        var x=xPos(m),y=yPos(v);
+        if(prev===null){pathD="M "+x+" "+y;}
+        else{pathD+=" L "+x+" "+y;}
+        prev={x:x,y:y};
+        // Punto con tooltip
+        puntos+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+d.t.color+'" stroke="#fff" stroke-width="2">'
+          +'<title>'+d.t.name+' — '+ML[m]+': '+fmt(v)+'</title>'
+          +'</circle>';
+        // Valor encima del punto
+        puntos+='<text x="'+x+'" y="'+(y-9)+'" text-anchor="middle" font-size="9" fill="'+d.t.color+'" font-weight="700">'+fmt(v).replace(/\.\d+/,"")+'</text>';
+      }
+    });
+    if(pathD){
+      lineas+='<path d="'+pathD+'" fill="none" stroke="'+d.t.color+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    lineas+=puntos;
+  });
+
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px;display:block">'
+    +'<rect x="'+PAD.l+'" y="'+PAD.t+'" width="'+gW+'" height="'+gH+'" fill="#fafbff" rx="4"/>'
+    +guias+ejeX+lineas
+    +'</svg>';
+
+  // ── BARRAS TOTALES DEL AÑO ──
+  var maxTot=Math.max.apply(null,tots.map(function(d){return d.total||0;}));
+  if(maxTot===0)maxTot=1;
+  var barrasTot=tots.map(function(d){
+    var pct=((d.total/maxTot)*100).toFixed(1);
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">'
+      +'<div style="font-weight:800;font-size:16px;color:'+d.t.color+'">'+fmt(d.total)+'</div>'
+      +'<div style="width:70px;height:120px;background:#f1f5f9;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end">'
+      +'<div style="width:100%;height:'+pct+'%;background:'+d.t.color+';border-radius:10px 10px 0 0;min-height:'+(d.total>0?8:0)+'px"></div></div>'
+      +'<div style="text-align:center"><div style="font-size:24px">'+d.t.emoji+'</div>'
+      +'<div style="font-size:13px;font-weight:700;color:#374151">'+d.t.name+'</div>'
+      +'<div style="font-size:11px;color:#6b7280">'+d.delAnio.length+' mes(es)</div></div>'
+      +'</div>';
+  }).join("");
+
+  // ── TABLA RESUMEN ──
+  var filas=[
+    {l:"📦 Meses registrados", fn:function(d){return d.delAnio.length+" mes(es)";}},
+    {l:"💰 Total del año",     fn:function(d){return fmt(d.total);}},
+    {l:"📊 Promedio mensual",  fn:function(d){return d.delAnio.length>0?fmt(d.prom):"—";}},
+    {l:"🏆 Mejor mes",         fn:function(d){return d.mejor?ML[d.mejor.mes]+": "+fmt(d.mejor.utilidad):"—";}},
+    {l:"📈 Total histórico",   fn:function(d){return fmt(d.totalHist);}},
+  ].map(function(fila){
+    var vals=tots.map(function(d){return fila.fn(d);});
+    var numVals=tots.map(function(d){
+      var v=parseFloat(String(fila.fn(d)).replace(/[^0-9.]/g,""));
+      return isNaN(v)?-1:v;
+    });
+    var maxV=Math.max.apply(null,numVals);
+    return '<tr>'
+      +'<td style="padding:10px 12px;font-size:12px;font-weight:600;border-bottom:1px solid #f1f5f9;white-space:nowrap">'+fila.l+'</td>'
+      +tots.map(function(d,i){
+        var esGanador=numVals[i]===maxV&&maxV>0;
+        return '<td style="padding:10px 12px;text-align:center;font-weight:'+(esGanador?"800":"600")+';color:'+(esGanador?d.t.color:"#374151")+';border-bottom:1px solid #f1f5f9">'
+          +vals[i]+(esGanador?" 🏆":"")+'</td>';
+      }).join("")
+      +'</tr>';
+  }).join("");
+
+  return '<div>'
+    // Header con selector de año
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">'
+    +'<div><div style="font-size:20px;font-weight:800">📊 Comparativo de Utilidades</div>'
+    +'<div style="font-size:13px;color:#6b7280">'+anio+' · '+TIENDAS.length+' tiendas</div></div>'
+    +'<div style="display:flex;align-items:center;gap:8px">'
+    +'<button class="btn btn-ghost btn-sm" onclick="STATE.cmpAnio--;render()">◀</button>'
+    +'<span style="font-weight:800;font-size:18px;min-width:55px;text-align:center">'+anio+'</span>'
+    +'<button class="btn btn-ghost btn-sm" onclick="STATE.cmpAnio++;render()">▶</button>'
+    +'<button class="btn btn-ghost btn-sm no-print" onclick="window.print()">🖨️</button>'
+    +'</div></div>'
+
+    +(sinDatos
+      // Sin datos para este año
+      ?'<div class="card" style="text-align:center;padding:48px;color:#9ca3af">'
+        +'<div style="font-size:44px;margin-bottom:12px">📊</div>'
+        +'<div style="font-size:16px;font-weight:700;margin-bottom:8px">Sin datos para '+anio+'</div>'
+        +'<div style="font-size:13px">Usa los botones ◀ ▶ para navegar a otro año<br/>o registra utilidades de '+anio+' en cada tienda.</div>'
+        +'</div>'
+      // Con datos
+      :'<div class="card" style="margin-bottom:16px">'
+        +'<div style="font-size:14px;font-weight:700;color:#1e293b;margin-bottom:6px">🏆 Total del Año</div>'
+        +'<div style="display:flex;gap:20px;justify-content:center;align-items:flex-end;padding:10px 0">'+barrasTot+'</div>'
+        +'</div>'
+
+        // Gráfica de líneas
+        +'<div class="card" style="margin-bottom:16px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">'
+        +'<div style="font-size:14px;font-weight:700;color:#1e293b">📈 Tendencia Mensual — '+anio+'</div>'
+        +'<div style="display:flex;gap:12px">'
+        +TIENDAS.map(function(t){
+          return '<div style="display:flex;align-items:center;gap:5px">'
+            +'<div style="width:24px;height:3px;background:'+t.color+';border-radius:2px"></div>'
+            +'<span style="font-size:12px;color:#374151;font-weight:600">'+t.emoji+' '+t.name+'</span></div>';
+        }).join("")
+        +'</div></div>'
+        +svg
+        +'</div>'
+
+        // Tabla
+        +'<div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">'
+        +'<div style="padding:14px 16px;font-size:13px;font-weight:700;color:#374151;border-bottom:1px solid #f1f5f9">📋 Resumen '+anio+'</div>'
+        +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">'
+        +'<thead><tr style="background:#f8fafc">'
+        +'<th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase">Indicador</th>'
+        +TIENDAS.map(function(t){
+          return '<th style="padding:10px 12px;text-align:center;font-size:11px;font-weight:700;color:'+t.color+';text-transform:uppercase">'+t.emoji+' '+t.name+'</th>';
+        }).join("")
+        +'</tr></thead><tbody>'+filas+'</tbody></table></div></div>'
+
+        +'<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 16px;font-size:12px;color:#065f46">'
+        +'✅ Usa ◀ ▶ para navegar entre años. Los datos se actualizan al registrar utilidades.'
+        +'</div>')
+    +'</div>';
+}
+
+
+// ── RENDER ──
+function render(){
+  // Reemplazar nodo completo para eliminar listeners acumulados
+  var oldApp = document.getElementById("app");
+  var newApp = document.createElement("div");
+  newApp.id = "app";
+  newApp.innerHTML = renderApp();
+  oldApp.parentNode.replaceChild(newApp, oldApp);
+  bindEvents();
+}
+
+function renderApp(){
+  const T = TIENDAS.find(t=>t.id===STATE.tienda);
+  const data = loadData();
+  const registros = (data[STATE.tienda]||[]).sort((a,b)=>{
+    if(a.anio!==b.anio) return b.anio-a.anio;
+    return b.mes-a.mes;
+  });
+
+  // Stats generales de la tienda
+  const totalUtilidad = registros.reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const porSocio = totalUtilidad/3;
+  const anioActual = new Date().getFullYear();
+  const regAnio = registros.filter(r=>r.anio===anioActual);
+  const totalAnio = regAnio.reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const mesActual = new Date().getMonth()+1;
+  const regMesActual = registros.find(r=>r.anio===anioActual&&r.mes===mesActual);
+
+  // Stats globales (ambas tiendas)
+  const totalGlobal = Object.values(data).flat().reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const totalGlobalAnio = Object.values(data).flat().filter(r=>r.anio===anioActual).reduce((s,r)=>s+Number(r.utilidad||0),0);
+
+  const statsHtml=`
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-label">Meses Registrados</div><div class="stat-value" style="color:${T.color}">${registros.length}</div><div class="stat-sub">${T.name}</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Utilidad ${anioActual}</div><div class="stat-value" style="color:#059669">${fmt(totalAnio)}</div><div class="stat-sub">${T.name}</div></div>
+    <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-label">Por Socio ${anioActual}</div><div class="stat-value" style="color:#7c3aed">${fmt(totalAnio/3)}</div><div class="stat-sub">33.33% c/u</div></div>
+    <div class="stat-card"><div class="stat-icon">🏪</div><div class="stat-label">Total Ambas ${anioActual}</div><div class="stat-value" style="color:#d97706">${fmt(totalGlobalAnio)}</div><div class="stat-sub">T Covers + Hey Covers</div></div>
+  </div>`;
+
+  // Vista meses o anual
+  const vistaHtml = STATE.vista==="meses"
+    ? renderMeses(registros, T)
+    : renderAnual(data, T);
+
+  // Modal agregar
+  const modalHtml = STATE.modal ? renderModal(T) : "";
+  const modalDelHtml = STATE.modalDel!==null ? renderModalDel() : "";
+
+  return `
+  <div class="header no-print">
+    <div class="header-title">💰 Utilidades & Comparativo</div>
+      <span id="syncIndU" style="font-size:11px;color:#10b981;background:#ecfdf5;padding:3px 10px;border-radius:20px;border:1px solid #a7f3d0;font-weight:600">☁️ Sincronizado</span>
+    <div class="header-right">
+      <button class="btn btn-teal btn-sm" data-action="export">⬇️ Exportar</button>
+      <button class="btn btn-purple btn-sm" data-action="import-click">⬆️ Importar</button>
+      <input type="file" id="importFile" accept=".json" style="display:none"/>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="info-box">💾 <div><strong>Guardado automático.</strong> Exporta tu respaldo periódicamente para tener una copia de seguridad.</div></div>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <div style="display:flex;gap:0;margin-bottom:22px;border-radius:12px;overflow:hidden;border:1.5px solid #e2e6ed;background:#fff" class="no-print">
+      <button data-action="vista-comparativo"
+        style="flex:1;padding:13px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;border:none;border-right:1.5px solid #e2e6ed;transition:all .2s;${STATE.vista==='comparativo'?'background:#6366f1;color:#fff;':'background:transparent;color:#6b7280;'}"
+        >📊 Comparativo</button>
+      ${TIENDAS.map(t=>`
+        <button data-action="set-tienda" data-id="${t.id}"
+          style="flex:1;padding:13px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;border:none;border-right:1.5px solid #e2e6ed;transition:all .2s;${STATE.vista!=='comparativo'&&STATE.tienda===t.id?`background:${t.color};color:#fff;`:'background:transparent;color:#6b7280;'}"
+          >${t.emoji} ${t.name}</button>`).join("")}
+    </div>
+
+    ${STATE.vista==='comparativo'
+      ? renderComparativo() + '</div>'
+      : statsHtml}
+
+    ${STATE.vista!=='comparativo' ? `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm ${STATE.vista==="meses"?"":""}\"
+          style="${STATE.vista==="meses"?`background:${T.color};color:#fff;border-color:${T.color}`:""}"
+          data-action="set-vista" data-vista="meses">📅 Por Mes</button>
+        <button class="btn btn-ghost btn-sm"
+          style="${STATE.vista==="anual"?`background:${T.color};color:#fff;border-color:${T.color}`:""}"
+          data-action="set-vista" data-vista="anual">📊 Resumen Anual</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${STATE.vista==="anual"?`
+          <button class="btn btn-ghost btn-sm" data-action="anio-prev">◀</button>
+          <span style="font-weight:700;font-size:15px">${STATE.anio}</span>
+          <button class="btn btn-ghost btn-sm" data-action="anio-next">▶</button>`:""}
+        <button class="btn btn-sm no-print" style="background:${T.color};color:#fff" data-action="open-modal">+ Registrar Mes</button>
+        <button class="btn btn-ghost btn-sm no-print" data-action="print-lista">🖨️ Imprimir</button>
+      </div>
+    </div>
+
+    ${vistaHtml}
+  </div>
+  ` : ''}
+  ${modalHtml}${modalDelHtml}`;
+}
+
+// ── VISTA MESES ──
+function renderMeses(registros, T){
+  if(registros.length===0) return `
+    <div style="text-align:center;padding:50px 0;color:#9ca3af">
+      <div style="font-size:44px;margin-bottom:12px">📅</div>
+      <div style="font-size:15px;margin-bottom:16px">No hay registros para ${T.name} aún.</div>
+      <button class="btn" style="background:${T.color};color:#fff" data-action="open-modal">+ Registrar primer mes</button>
+    </div>`;
+
+  return registros.map(r=>{
+    const util=Number(r.utilidad||0);
+    const porSocio=util/3;
+    const isOpen=STATE.expandido===r.id;
+    return `
+    <div class="mes-card">
+      <div class="mes-header" data-action="toggle-mes" data-id="${r.id}">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="width:42px;height:42px;border-radius:11px;background:${T.light};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📅</div>
+          <div>
+            <div style="font-weight:800;font-size:15px">${MESES[r.mes]} ${r.anio}</div>
+            <div style="font-size:12px;color:#6b7280">Registrado el ${r.fecha||"—"}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="badge" style="background:${util>=0?"#d1fae5":"#fee2e2"};color:${util>=0?"#065f46":"#dc2626"}">
+              Utilidad: ${fmt(util)}
+            </span>
+            <span class="badge" style="background:${T.light};color:${T.dark}">
+              ${fmt(porSocio)} c/socio
+            </span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px" onclick="event.stopPropagation()">
+          <button class="btn btn-ghost btn-sm" style="border-color:#fca5a5;color:#dc2626" onclick="event.stopPropagation();STATE.modalDel=${r.id};render()">🗑️</button>
+          <span style="color:#9ca3af;font-size:18px">${isOpen?"▲":"▼"}</span>
+        </div>
+      </div>
+      ${isOpen?`
+      <div class="mes-body">
+        ${r.notas?`<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;font-size:13px;color:#92400e;margin-bottom:14px">📝 ${esc(r.notas)}</div>`:""}
+        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px">Reparto entre socios (33.33% c/u)</div>
+        ${SOCIOS.map((s,i)=>`
+          <div class="socio-row" style="background:${SOCIO_BG[i]}">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:30px;height:30px;border-radius:50%;background:${SOCIO_COLORS[i]};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">${i+1}</div>
+              <span style="font-weight:600;color:${SOCIO_TEXT[i]}">${s}</span>
+            </div>
+            <span style="font-weight:800;font-size:15px;color:${SOCIO_TEXT[i]}">${fmt(porSocio)}</span>
+          </div>`).join("")}
+        <div style="margin-top:14px;padding:11px 14px;background:#f8f9fb;border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;color:#6b7280;font-weight:600">Total repartido</span>
+          <span style="font-weight:800;font-size:16px;color:#111827">${fmt(util)}</span>
+        </div>
+      </div>`:""}
+    </div>`;
+  }).join("");
+}
+
+// ── VISTA ANUAL ──
+function renderAnual(data, T){
+  const anio = STATE.anio;
+  // Por tienda activa
+  const regT = (data[STATE.tienda]||[]).filter(r=>r.anio===anio);
+  const totalT = regT.reduce((s,r)=>s+Number(r.utilidad||0),0);
+
+  // Ambas tiendas
+  const regHC = (data.hc||[]).filter(r=>r.anio===anio);
+  const regTC = (data.tc||[]).filter(r=>r.anio===anio);
+  const totalTC = regTC.reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const totalHC = regHC.reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const totalGlobal = totalTC+totalHC;
+
+  // Por mes: tabla de los 12 meses
+  const filasMes = Array.from({length:12},(_,i)=>{
+    const mes=i+1;
+    const rTC=regTC.find(r=>r.mes===mes);
+    const rHC=regHC.find(r=>r.mes===mes);
+    const uTC=rTC?Number(rTC.utilidad||0):null;
+    const uHC=rHC?Number(rHC.utilidad||0):null;
+    const total=(uTC||0)+(uHC||0);
+    const sinDatos=uTC===null&&uHC===null;
+    return `<div class="anual-row" style="${sinDatos?"opacity:.4":""}">
+      <div style="font-weight:600;min-width:100px">${MESES[mes]}</div>
+      <div style="color:#0f62fe;font-weight:600;min-width:110px;text-align:right">${uTC!==null?fmt(uTC):"—"}</div>
+      <div style="color:#059669;font-weight:600;min-width:110px;text-align:right">${uHC!==null?fmt(uHC):"—"}</div>
+      <div style="font-weight:800;min-width:110px;text-align:right">${sinDatos?"—":fmt(total)}</div>
+      <div style="color:#7c3aed;font-weight:700;min-width:100px;text-align:right">${sinDatos?"—":fmt(total/3)}</div>
+    </div>`;
+  }).join("");
+
+  return `
+  <div class="anual-card">
+    <div class="anual-header">
+      <span style="font-weight:800;font-size:16px">📊 Resumen ${anio}</span>
+      <span style="font-size:13px;opacity:.8">Ambas tiendas</span>
+    </div>
+    <!-- encabezado columnas -->
+    <div class="anual-row" style="background:#f9fafb;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em">
+      <div style="min-width:100px">Mes</div>
+      <div style="min-width:110px;text-align:right;color:#0f62fe">T Covers</div>
+      <div style="min-width:110px;text-align:right;color:#059669">Hey Covers</div>
+      <div style="min-width:110px;text-align:right">Total</div>
+      <div style="min-width:100px;text-align:right;color:#7c3aed">Por Socio</div>
+    </div>
+    <div style="overflow-x:auto">${filasMes}</div>
+    <!-- Totales -->
+    <div style="background:#1e293b;color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+      <span style="font-weight:700">TOTALES ${anio}</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px">
+        <span>T Covers: <strong style="color:#93c5fd">${fmt(totalTC)}</strong></span>
+        <span>Hey Covers: <strong style="color:#6ee7b7">${fmt(totalHC)}</strong></span>
+        <span>Global: <strong style="color:#fbbf24">${fmt(totalGlobal)}</strong></span>
+        <span>Por socio: <strong style="color:#c4b5fd">${fmt(totalGlobal/3)}</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resumen por socio anual -->
+  <div style="margin-top:20px">
+    <div style="font-size:15px;font-weight:800;margin-bottom:12px">👥 Reparto Anual por Socio — ${anio}</div>
+    <div class="grid2">
+      ${TIENDAS.map(ti=>{
+        const tot=(data[ti.id]||[]).filter(r=>r.anio===anio).reduce((s,r)=>s+Number(r.utilidad||0),0);
+        return `<div class="card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:${ti.color}">🏪 ${ti.name}</div>
+          ${SOCIOS.map((s,i)=>`
+            <div class="socio-row" style="background:${SOCIO_BG[i]};margin-bottom:6px;border-radius:9px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="width:28px;height:28px;border-radius:50%;background:${SOCIO_COLORS[i]};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">${i+1}</div>
+                <span style="font-weight:600;color:${SOCIO_TEXT[i]};font-size:13px">${s}</span>
+              </div>
+              <span style="font-weight:800;color:${SOCIO_TEXT[i]}">${fmt(tot/3)}</span>
+            </div>`).join("")}
+          <div style="margin-top:10px;padding:10px 12px;background:#f8f9fb;border-radius:9px;display:flex;justify-content:space-between">
+            <span style="font-size:12px;color:#6b7280;font-weight:600">Total utilidad</span>
+            <span style="font-weight:800;color:${ti.color}">${fmt(tot)}</span>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+    <!-- Global ambas -->
+    <div class="card" style="margin-top:14px;background:#1e293b;border-color:#1e293b">
+      <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:#fff">💎 Total Global Ambas Tiendas — ${anio}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${SOCIOS.map((s,i)=>`
+          <div style="flex:1;min-width:140px;background:${SOCIO_BG[i]};border-radius:11px;padding:12px 14px;text-align:center">
+            <div style="width:32px;height:32px;border-radius:50%;background:${SOCIO_COLORS[i]};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin:0 auto 8px">${i+1}</div>
+            <div style="font-weight:700;color:${SOCIO_TEXT[i]};font-size:13px;margin-bottom:4px">${s}</div>
+            <div style="font-weight:900;font-size:18px;color:${SOCIO_TEXT[i]}">${fmt(totalGlobal/3)}</div>
+          </div>`).join("")}
+      </div>
+      <div style="margin-top:12px;text-align:center;color:#94a3b8;font-size:13px">Total repartido: <strong style="color:#fbbf24;font-size:16px">${fmt(totalGlobal)}</strong></div>
+    </div>
+  </div>`;
+}
+
+// ── MODAL AGREGAR ──
+function renderModal(T){
+  const f=STATE.form;
+  return `<div class="overlay" onclick="if(event.target===this){STATE.modal=false;render();}">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="font-size:19px;font-weight:800;margin-bottom:6px">+ Registrar Utilidad</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:20px">Tienda: <strong style="color:${T.color}">${T.name}</strong></div>
+      <div style="display:flex;gap:12px;margin-bottom:14px">
+        <div style="flex:1">
+          <div class="form-label" style="margin-bottom:5px">Mes *</div>
+          <select class="inp" id="fMes">
+            <option value="">Selecciona…</option>
+            ${MESES.slice(1).map((m,i)=>`<option value="${i+1}" ${f.mes==i+1?"selected":""}>${m}</option>`).join("")}
+          </select>
+        </div>
+        <div style="flex:1">
+          <div class="form-label" style="margin-bottom:5px">Año *</div>
+          <input class="inp" type="number" id="fAnio" value="${f.anio}" placeholder="${new Date().getFullYear()}"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Utilidad Total *</div>
+        <input class="inp" type="number" id="fUtilidad" placeholder="0.00" value="${f.utilidad}"/>
+        ${f.utilidad?`<div style="margin-top:6px;padding:9px 12px;background:#d1fae5;border-radius:8px;font-size:13px;color:#065f46;font-weight:700">
+          Por socio: ${fmt(Number(f.utilidad)/3)} cada uno
+        </div>`:""}
+      </div>
+      <div class="form-group">
+        <div class="form-label">Notas <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">(opcional)</span></div>
+        <textarea class="inp" id="fNotas" rows="2" placeholder="Observaciones del mes…" style="resize:vertical">${esc(f.notas)}</textarea>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1;background:${T.color};color:#fff" onclick="guardarMes()">Guardar</button>
+        <button class="btn btn-ghost" onclick="STATE.modal=false;render()">Cancelar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderModalDel(){
+  return `<div class="overlay" onclick="if(event.target===this){STATE.modalDel=null;render();}">
+    <div class="modal" style="max-width:380px" onclick="event.stopPropagation()">
+      <div style="font-size:19px;font-weight:800;margin-bottom:8px">⚠️ ¿Eliminar registro?</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:20px">Se eliminará este mes del historial. Esta acción no se puede deshacer.</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-red" style="flex:1" onclick="ejecutarEliminarMes()">Sí, eliminar</button>
+        <button class="btn btn-ghost" onclick="STATE.modalDel=null;render()">Cancelar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── EXPORTAR / IMPORTAR ──
+function ejecutarEliminarMes(){
+  var data=loadData();
+  data[STATE.tienda]=(data[STATE.tienda]||[]).filter(function(r){return r.id!==STATE.modalDel;});
+  saveData(data);
+  STATE.modalDel=null;
+  render();
+  toast("Registro eliminado");
+}
+
+function exportar(){
+  const data=loadData();
+  const blob=new Blob([JSON.stringify({version:1,exportedAt:nowStr(),data:data},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url;
+  a.download="utilidades_respaldo_"+today()+".json"; a.click();
+  URL.revokeObjectURL(url);
+  toast("Respaldo exportado ✓");
+}
+
+function importar(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const obj=JSON.parse(e.target.result);
+      if(!obj.version||!obj.data) throw new Error();
+      CACHE_U.data=obj.data; guardarUtilidades(); toast("Importado y guardado en Firebase ✓"); render();
+    }catch(e){toast("Archivo inválido","err");}
+  };
+  reader.readAsText(file);
+}
+
+async function refrescarComparativo(){
+  var btn=document.querySelector('[onclick*="refrescarComparativo"]');
+  if(btn){btn.textContent="⏳ Actualizando...";}
+  await cargarTiendas();
+  render();
+  toast("Datos actualizados ✓");
+}
+
+function guardarMes(){
+  var mes=Number(document.getElementById("fMes")?.value||0);
+  var anio=Number(document.getElementById("fAnio")?.value||new Date().getFullYear());
+  var utilidad=document.getElementById("fUtilidad")?.value||"";
+  var notas=document.getElementById("fNotas")?.value||"";
+  if(!mes||!utilidad){toast("Mes y utilidad son requeridos","err");return;}
+  var data=loadData();
+  var arr=data[STATE.tienda]||[];
+  var nid=loadNid();
+  arr.push({id:nid,mes:mes,anio:anio,utilidad:Number(utilidad),notas:notas,creadoEn:nowStr()});
+  data[STATE.tienda]=arr;
+  saveNid(nid+1);
+  saveData(data);
+  STATE.modal=false;
+  render();
+  toast("Utilidad registrada ✓");
+}
+
+function imprimirComparativo(){
+  var mes=STATE.cmpMes;
+  var datos=TIENDAS.map(function(t){return {tienda:t,data:getMesData(t,mes)};});
+  var metricas=[
+    {key:"ef",      label:"💵 Efectivo",          fmt:true},
+    {key:"tarjeta", label:"💳 Tarjeta (BBVA+MP)",  fmt:true},
+    {key:"telVentas",label:"📱 Telefonía $",        fmt:true},
+    {key:"telPiezas",label:"📦 Piezas vendidas",    fmt:false},
+    {key:"telGan",  label:"💎 Ganancia Tel.",       fmt:true},
+    {key:"gastos",  label:"🧾 Gastos",              fmt:true},
+    {key:"com",     label:"💸 Comisiones",          fmt:true},
+    {key:"neto",    label:"✨ Neto del Mes",        fmt:true},
+    {key:"dias",    label:"📅 Días registrados",    fmt:false},
+    {key:"ingresos",label:"📈 Ingresos Totales",    fmt:true},
+  ];
+
+  var headerCols=TIENDAS.map(function(t){
+    return '<th style="text-align:right;padding:8px 12px;background:#1e293b;color:#fff;font-size:11px;text-transform:uppercase">'+t.emoji+' '+t.name+'</th>';
+  }).join("");
+
+  var filas=metricas.map(function(m){
+    var vals=datos.map(function(d){return d.data[m.key]||0;});
+    var maxVal=Math.max.apply(null,vals);
+    var cols=datos.map(function(d,i){
+      var val=d.data[m.key]||0;
+      var isWin=val===maxVal&&val>0;
+      return '<td style="text-align:right;padding:8px 12px;font-weight:'+(isWin?"800":"500")+';color:'+(isWin?d.tienda.color:"#374151")+'">'
+        +(m.fmt?fmt(val):val)+(isWin?" 🏆":"")+'</td>';
+    }).join("");
+    return '<tr><td style="padding:8px 12px;font-size:12px;border-bottom:1px solid #f1f5f9">'+m.label+'</td>'+cols+'</tr>';
+  }).join("");
+
+  var resumenCards=datos.map(function(d){
+    return '<div style="flex:1;border:1px solid '+d.tienda.color+'44;border-radius:10px;padding:14px;background:'+d.tienda.light+'">'
+      +'<div style="font-weight:800;font-size:15px;color:'+d.tienda.dark+';margin-bottom:10px">'+d.tienda.emoji+' '+d.tienda.name+'</div>'
+      +'<table style="width:100%;font-size:12px;border-collapse:collapse">'
+      +[
+        {l:"Ingresos totales",v:fmt(d.data.ingresos)},
+        {l:"Efectivo",v:fmt(d.data.ef)},
+        {l:"Tarjeta",v:fmt(d.data.tarjeta)},
+        {l:"Telefonía",v:fmt(d.data.telVentas)+" ("+d.data.telPiezas+" pz)"},
+        {l:"Gastos",v:fmt(d.data.gastos)},
+        {l:"Neto",v:fmt(d.data.neto)},
+        {l:"Días registrados",v:d.data.dias},
+      ].map(function(s){
+        return '<tr><td style="color:#6b7280;padding:3px 0">'+s.l+'</td><td style="text-align:right;font-weight:700;color:'+d.tienda.dark+'">'+s.v+'</td></tr>';
+      }).join("")
+      +'</table></div>';
+  }).join("");
+
+  var w=window.open("","_blank");
+  w.document.write('<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/>'
+    +'<title>Comparativo '+mesLabel2(mes)+'</title>'
+    +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;font-size:12px;color:#111}'
+    +'.hdr{border-bottom:3px solid #1e293b;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}'
+    +'.ttl{font-size:20px;font-weight:800}.sub{font-size:11px;color:#555;margin-top:3px}'
+    +'.resumen{display:flex;gap:12px;margin-bottom:18px}'
+    +'table{width:100%;border-collapse:collapse;margin-bottom:16px}'
+    +'th{background:#1e293b;color:#fff;padding:8px 12px;text-align:left;font-size:10px;text-transform:uppercase}'
+    +'tr:nth-child(even) td{background:#f9fafb}'
+    +'.ftr{margin-top:14px;font-size:10px;color:#999;border-top:1px solid #e5e7eb;padding-top:8px;display:flex;justify-content:space-between}'
+    +'@media print{.pb{display:none}}</style></head><body>'
+    +'<div class="hdr"><div><div class="ttl">📊 Comparativo de Tiendas — '+mesLabel2(mes)+'</div>'
+    +'<div class="sub">Generado: '+nowStr()+' · '+TIENDAS.length+' tiendas</div></div></div>'
+    +'<div class="resumen">'+resumenCards+'</div>'
+    +'<table><thead><tr>'
+    +'<th style="padding:8px 12px;font-size:11px;text-transform:uppercase">Métrica</th>'
+    +headerCols+'</tr></thead><tbody>'+filas+'</tbody></table>'
+    +'<div class="ftr"><span>Utilidades & Comparativo · T Covers & Hey Covers</span><span>'+mesLabel2(mes)+'</span></div><br/>'
+    +'<button class="pb" onclick="window.print()" style="background:#1e293b;color:#fff;border:none;padding:9px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;margin-right:6px">🖨️ Imprimir / PDF</button>'
+    +'<button class="pb" onclick="window.close()" style="background:#f3f4f6;color:#374151;border:1px solid #d1d5db;padding:9px 18px;border-radius:7px;font-size:13px;cursor:pointer">Cerrar</button>'
+    +'
+<style>
+#__login_util {
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+</style>
+<div id="__login_util">
+  <div style="background:#fff;border-radius:20px;padding:40px 32px;width:90%;max-width:360px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.4)">
+    <div style="font-size:56px;margin-bottom:12px">📊</div>
+    <div style="font-size:22px;font-weight:800;color:#1e293b;margin-bottom:4px">Utilidades</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:28px">Control de Tiendas HCT</div>
+    <input type="password" id="__pw_util"
+      placeholder="Contraseña"
+      style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;text-align:center;outline:none;margin-bottom:10px;box-sizing:border-box"
+      onkeydown="if(event.key==='Enter')__login_util()"/>
+    <div id="__err_util" style="display:none;color:#dc2626;font-size:13px;margin-bottom:10px;font-weight:600">
+      ⚠️ Contraseña incorrecta
+    </div>
+    <button
+      onclick="__login_util()"
+      style="width:100%;padding:14px;background:#0f62fe;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer">
+      Entrar →
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = '__auth_util';
+  var el  = document.getElementById('__login_util');
+  if(sessionStorage.getItem(KEY) === 'si'){
+    el.style.display = 'none';
+  } else {
+    setTimeout(function(){
+      var pw = document.getElementById('__pw_util');
+      if(pw) pw.focus();
+    }, 400);
+  }
+  window.__login_util = function(){
+    var v = document.getElementById('__pw_util').value;
+    if(v === 'CTRL.UTILIDADES'){
+      sessionStorage.setItem(KEY, 'si');
+      el.style.display = 'none';
+    } else {
+      document.getElementById('__err_util').style.display = 'block';
+      document.getElementById('__pw_util').value = '';
+      document.getElementById('__pw_util').focus();
+    }
+  };
+})();
+</script>
+</body></html>');
+  w.document.close();
+}
+
+// ── IMPRESIÓN ──
+function imprimirLista(){
+  const T=TIENDAS.find(t=>t.id===STATE.tienda);
+  const data=loadData();
+  const registros=(data[STATE.tienda]||[]).sort((a,b)=>b.anio-a.anio||b.mes-a.mes);
+  const total=registros.reduce((s,r)=>s+Number(r.utilidad||0),0);
+  const rows=registros.map((r,i)=>{
+    const u=Number(r.utilidad||0);
+    return `<tr><td>${MESES[r.mes]} ${r.anio}</td><td style="text-align:right"><strong>${fmt(u)}</strong></td><td style="text-align:right">${fmt(u/3)}</td><td style="text-align:right">${fmt(u/3)}</td><td style="text-align:right">${fmt(u/3)}</td><td>${r.notas||"—"}</td></tr>`;
+  }).join("");
+  const w=window.open("","_blank");
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>${T.name} — Utilidades</title>
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;color:#111;padding:24px 28px;font-size:12px}
+  .hdr{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between}
+  .ttl{font-size:20px;font-weight:800}.sub{font-size:11px;color:#555;margin-top:3px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{background:#1e293b;color:#fff;padding:8px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+  th:not(:first-child){text-align:right}
+  td{border:1px solid #d1d5db;padding:8px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#f9fafb}
+  .smry{margin-top:14px;padding:10px 14px;background:#f3f4f6;border-radius:7px;font-size:12px}
+  .ftr{margin-top:16px;font-size:10px;color:#999;border-top:1px solid #e5e7eb;padding-top:8px;display:flex;justify-content:space-between}
+  @media print{.pb{display:none}}</style></head><body>
+  <div class="hdr"><div><div class="ttl">🏪 ${T.name} — Historial de Utilidades</div><div class="sub">Generado: ${nowStr()}</div></div><div style="font-size:12px;font-weight:700;color:#555">3 SOCIOS · 33.33% c/u</div></div>
+  ${registros.length===0?`<p style="color:#888;padding:30px 0;text-align:center">Sin registros.</p>`:`
+  <table><thead><tr><th>Mes / Año</th><th>Utilidad Total</th><th>Socio 1</th><th>Socio 2</th><th>Socio 3</th><th>Notas</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="smry">Total utilidad: <strong>${fmt(total)}</strong> &nbsp;|&nbsp; Por socio acumulado: <strong>${fmt(total/3)}</strong></div>`}
+  <div class="ftr"><span>Utilidades Mensuales · T Covers & Hey Covers</span><span>${T.name}</span></div><br/>
+  <button class="pb" onclick="window.print()" style="background:#1e293b;color:#fff;border:none;padding:9px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;margin-right:6px">🖨️ Imprimir / PDF</button>
+  <button class="pb" onclick="window.close()" style="background:#f3f4f6;color:#374151;border:1px solid #d1d5db;padding:9px 18px;border-radius:7px;font-size:13px;cursor:pointer">Cerrar</button>
+  </body></html>`);
+  w.document.close();
+}
+
+// ── TOAST ──
+function toast(msg,type="ok"){
+  const t=document.createElement("div");
+  t.className="toast"; t.style.background=type==="err"?"#dc2626":type==="warn"?"#f59e0b":"#1e293b";
+  t.textContent=(type==="err"?"⚠️ ":type==="warn"?"📶 ":"✓ ")+msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),3200);
+}
+
+// ── LISTENER GLOBAL — se registra UNA sola vez ──
+var _evReg=false;
+function bindEvents(){
+  if(_evReg) return;
+  _evReg=true;
+
+  document.addEventListener("click",function(e){
+    var el=e.target.closest("[data-action]"); if(!el) return;
+    var a=el.dataset.action;
+    if(a==="set-tienda"){STATE.tienda=el.dataset.id;STATE.vista="meses";STATE.expandido=null;render();}
+    if(a==="set-vista"){STATE.vista=el.dataset.vista;render();}
+    if(a==="vista-comparativo"){STATE.vista="comparativo";render();}
+    if(a==="anio-prev"){STATE.anio--;render();}
+    if(a==="anio-next"){STATE.anio++;render();}
+    if(a==="open-modal"){STATE.modal=true;STATE.form={mes:"",anio:String(new Date().getFullYear()),utilidad:"",notas:""};render();}
+    if(a==="close-modal"){STATE.modal=false;render();}
+    if(a==="toggle-mes"){var id=Number(el.dataset.id);STATE.expandido=STATE.expandido===id?null:id;render();}
+    if(a==="del-mes"){STATE.modalDel=Number(el.dataset.id);render();}
+    if(a==="close-del"){STATE.modalDel=null;render();}
+    if(a==="confirm-del"){ejecutarEliminarMes();}
+    if(a==="save-mes"){
+      var mes2=parseInt(document.getElementById("fMes")?.value||"0");
+      var anio2=parseInt(document.getElementById("fAnio")?.value||"0");
+      var utilidad2=document.getElementById("fUtilidad")?.value||"";
+      if(!mes2||!anio2||!utilidad2){toast("Mes, año y utilidad son requeridos","err");return;}
+      var data2=loadData();
+      var lista2=data2[STATE.tienda]||[];
+      if(lista2.find(function(r){return r.mes===mes2&&r.anio===anio2;})){toast("Ya existe ese mes/año","err");return;}
+      var nid2=loadNid();
+      lista2.push({id:nid2,mes:mes2,anio:anio2,utilidad:Number(utilidad2),notas:document.getElementById("fNotas")?.value||"",fecha:today()});
+      data2[STATE.tienda]=lista2;
+      saveData(data2);saveNid(nid2+1);
+      STATE.modal=false;STATE.expandido=nid2;render();toast("Utilidad registrada ✓");
+    }
+    if(a==="export"){exportar();}
+    if(a==="import-click"){document.getElementById("importFile")?.click();}
+    if(a==="print-lista"){imprimirLista();}
+  });
+
+  document.addEventListener("input",function(e){
+    if(e.target.id==="fUtilidad"){
+      STATE.form.utilidad=e.target.value;
+      var preview=document.querySelector("#utilidad-preview");
+      if(e.target.value){
+        var html2='<div id="utilidad-preview" style="margin-top:6px;padding:9px 12px;background:#d1fae5;border-radius:8px;font-size:13px;color:#065f46;font-weight:700">Por socio: '+fmt(Number(e.target.value)/3)+' cada uno</div>';
+        if(preview) preview.outerHTML=html2;
+        else e.target.insertAdjacentHTML("afterend",html2);
+      } else if(preview){ preview.remove(); }
+    }
+  });
+
+  document.addEventListener("change",function(e){
+    if(e.target.id==="importFile"&&e.target.files[0]) importar(e.target.files[0]);
+  });
+}
+cargarUtilidades();
+</script>
+</body>
+</html>
